@@ -438,6 +438,17 @@ const getRadioExplanation = (item, value) => {
   return "";
 };
 
+// Normalizes typed answers: case, accents-composition, punctuation, whitespace.
+const normalizeAnswer = (s) =>
+  String(s ?? "")
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[\p{Pd}\p{Pc}]+/gu, " ")      // hyphens/dashes/underscores -> space ("well-known" == "well known")
+    .replace(/[\p{P}\p{Cc}]+/gu, "")        // all other punctuation (. , ? ! ' ’ " etc.) removed
+    .replace(/\s+/g, " ")                   // collapse whitespace
+    .trim();
+
+
 function onEnterKey(e) {
   if (e.key === "Enter") {
     // Intercept event triggers if active elements are within textarea/inputs
@@ -470,10 +481,10 @@ const submitSingleAnswer = () => {
   let correct = false;
 
   if (item.type === "text_mono") {
-    correct = String(ans).trim().toLowerCase() === String(item.answer).toLowerCase();
+    correct = normalizeAnswer(ans) === normalizeAnswer(item.answer);
   } else if (item.type === "text_multi") {
-    correct = item.answers.map(a => String(a).toLowerCase())
-      .includes(String(ans).trim().toLowerCase());
+    const user = normalizeAnswer(ans);
+    correct = item.answers.some(a => normalizeAnswer(a) === user);
   } else if (item.type === "checkbox") {
     const correctList = item.answers.filter(a => a[1]).map(a => a[0]);
     const user = Array.isArray(ans) ? ans.slice().sort() : [];

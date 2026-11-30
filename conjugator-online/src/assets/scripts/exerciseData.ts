@@ -10634,14 +10634,18 @@ export const exerciseData = {
         ]
     },
     4: {
-        type: "text_multi",
-        question: "Correct the error: 'Seems like a good idea.' (Formal speech)",
-        answers: ["It seems like a good idea"]
+        type: "radio",
+        question: "True or False: Some languages like Italian or Spanish allow omitting the subject.",
+        answers: [
+            ["True", true, "Correct! For example, in Italian you can say 'Piove' (It rains) without a subject."],
+            ["False", false, "Wrong. For example, in Italian you can say 'Piove' (It rains) without a subject." ]
+        ]
     },
     5: {
         type: "radio",
         question: "What is the missing subject: '____ is necessary to wait.'",
         answers: [
+            ["[No subject]", false, "Wrong. The correct answer is 'It'."],  
             ["It", true, "Correct!"],
             ["There", false, "Wrong."]
         ]
@@ -10650,29 +10654,24 @@ export const exerciseData = {
         type: "radio",
         question: "Fill in the blank: '______ was cold last night.'",
         answers: [
-            ["It", true, "Correct!"],
-            ["Was", false, "Wrong."]
+            ["It", true, "Correct! In English, you cannot make a sentence without a subject."],
+            ["[No subject]", false, "Wrong. In English, you cannot make a sentence without a subject."]
         ]
     },
     7: {
         type: "radio",
         question: "Which is correct?",
         answers: [
-            ["I think it is beautiful.", true, "Correct!"],
-            ["I think is beautiful.", false, "Wrong."]
+            ["I think it is beautiful.", true, "Correct! In English, you cannot make a sentence without a subject."],
+            ["I think is beautiful.", false, "Wrong. In English, you cannot make a sentence without a subject."]
         ]
     },
     8: {
-        type: "text_multi",
-        question: "Correct this: 'Is true that she left.'",
-        answers: ["It is true that she left"]
-    },
-    9: {
         type: "radio",
-        question: "Is 'It' called a 'dummy subject' in these cases?",
+        question: "True or false: The influence of Italian or Spanish can make you forget to use subjects in English.",
         answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
+            ["True", true, "Correct! Speakers of pro-drop languages sometimes omit subjects in English by mistake."],
+            ["False", false, "Wrong. Speakers of pro-drop languages sometimes omit subjects in English by mistake."]
         ]
     },
     10: {
@@ -10692,11 +10691,6 @@ export const exerciseData = {
             ["False", false, "Wrong."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'If is raining, don't go out.'",
-        answers: ["If it is raining"]
-    }
 },
 
 // 0930 Possessive Adjectives (His vs Her)
@@ -10729,28 +10723,28 @@ export const exerciseData = {
     },
     4: {
         type: "text_multi",
-        question: "What is the possessive pronoun for 'mine'?",
-        answers: ["mine"]
+        question: "What is the possessive pronoun for 'she'?",
+        answers: ["hers"]
     },
     5: {
         type: "radio",
-        question: "Fill in the blank: 'The girl took ______ bag.'",
+        question: "Fill in the blank: 'The girl took ______ bags.'",
         answers: [
-            ["her", true, "Correct!"],
-            ["his", false, "Wrong."]
+            ["her", true, "Correct! Possessive adjectives are never plural."],
+            ["hers", false, "Wrong. Possessive adjectives are never plural."]
         ]
     },
     6: {
         type: "radio",
-        question: "Fill in the blank: 'The boy forgot ______ lunch.'",
+        question: "Fill in the blank: 'The man loves ______ car.'",
         answers: [
-            ["his", true, "Correct!"],
-            ["her", false, "Wrong."]
+            ["his", true, "Correct! Possessive adjectives match the owner."],
+            ["her", false, "Wrong. Possessive adjectives match the owner."]
         ]
     },
     7: {
         type: "radio",
-        question: "Which is correct for 'them'?",
+        question: "Which possessive adjective is correct for 'they'?",
         answers: [
             ["Their car", true, "Correct!"],
             ["Them car", false, "Wrong."]
@@ -10758,15 +10752,15 @@ export const exerciseData = {
     },
     8: {
         type: "text_multi",
-        question: "What is the possessive adjective for 'we'?",
+        question: "What is the possessive pronoun for 'we'?",
         answers: ["our"]
     },
     9: {
         type: "radio",
-        question: "Is 'That car is my' correct?",
+        question: "Is 'That car is her' correct?",
         answers: [
-            ["No, use the possessive pronoun 'mine'.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["No, use the possessive pronoun 'hers'.", true, "Correct!"],
+            ["Yes.", false, "Wrong. Use the possessive pronoun 'hers' instead."]
         ]
     },
     10: {
@@ -10782,15 +10776,10 @@ export const exerciseData = {
         type: "radio",
         question: "True or False: English possessive adjectives agree with the 'possessor', not the 'object' (unlike French 'son/sa').",
         answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
+            ["True", true, "Correct! Possessive adjectives agree with the possessor."],
+            ["False", false, "Wrong. Possessive adjectives agree with the possessor, not the object."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'John gave her his phone.' (Meaning John's phone). Fix: 'John gave her her phone.' (Wait, this is different). Fix: 'Jane took his hat.' (Meaning Jane's hat).",
-        answers: ["Jane took her hat"]
-    }
 },
 
 // 0941 A friend of mine (Double Genitive)
@@ -10823,7 +10812,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'He is a student of me.'",
-        answers: ["He is a student of mine"]
+        answers: ["He is a student of mine", "mine", "of mine", "a student of mine", "student of mine"]
     },
     5: {
         type: "radio",
@@ -10851,8 +10840,8 @@ export const exerciseData = {
     },
     8: {
         type: "text_multi",
-        question: "What is the missing word: 'I met a friend of ____.' (belonging to me)",
-        answers: ["mine"]
+        question: "What is the missing word: 'I met a friend of ____.' (belonging to her)",
+        answers: ["hers"]
     },
     9: {
         type: "radio",
@@ -10871,18 +10860,10 @@ export const exerciseData = {
             ["A cousin of us", false, "Wrong."]
         ]
     },
-    11: {
-        type: "radio",
-        question: "True or False: This structure is called the 'Double Genitive'.",
-        answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
-        ]
-    },
     12: {
         type: "text_multi",
-        question: "Fix this: 'Is she a sister of you?'",
-        answers: ["Is she a sister of yours?"]
+        question: "Fix this: 'she is a sister of you'",
+        answers: ["she a sister of yours", "a sister of yours", "sister of yours", "yours", "of yours", "she is your sister", "your sister"]
     }
 },
 
@@ -10893,7 +10874,8 @@ export const exerciseData = {
         question: "Which is a correct way to say you did something alone?",
         answers: [
             ["By myself", true, "Correct!"],
-            ["By my own", false, "Wrong."]
+            ["By my own", false, "Wrong."],
+            ["On my sweet self", true, "Wrong!"]
         ]
     },
     2: {
@@ -10901,7 +10883,7 @@ export const exerciseData = {
         question: "Which is the other correct way using the word 'own'?",
         answers: [
             ["On my own", true, "Correct!"],
-            ["On my self", false, "Wrong."]
+            ["By my own", false, "Wrong. 'Own' should be used with 'on my own'."]
         ]
     },
     3: {
@@ -10914,11 +10896,6 @@ export const exerciseData = {
             ["I live on myself.", false, "Wrong."]
         ]
     },
-    4: {
-        type: "text_multi",
-        question: "Correct the error: 'He did the homework by his own.'",
-        answers: ["He did the homework by himself", "on his own"]
-    },
     5: {
         type: "radio",
         question: "Fill in the blank: 'Did you travel ______?'",
@@ -10928,11 +10905,12 @@ export const exerciseData = {
         ]
     },
     6: {
-        type: "radio",
-        question: "Fill in the blank: 'She likes being ______.'",
+        type: "checkbox",
+        question: "Tick all that apply: Fill in the blank: 'She likes being ______.'",
         answers: [
             ["on her own", true, "Correct!"],
-            ["by her own", false, "Wrong."]
+            ["by her own", false, "Wrong."],
+            ["by herself", true, "Correct!"]
         ]
     },
     7: {
@@ -10948,14 +10926,7 @@ export const exerciseData = {
         question: "What is the missing preposition: '____ our own.'",
         answers: ["On"]
     },
-    9: {
-        type: "radio",
-        question: "Is 'By myself' more informal than 'On my own'?",
-        answers: [
-            ["They are both very common and interchangeable.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
-        ]
-    },
+
     10: {
         type: "checkbox",
         question: "Identify correct phrases:",
@@ -10967,17 +10938,13 @@ export const exerciseData = {
     },
     11: {
         type: "radio",
-        question: "True or False: Do not mix the two phrases together.",
+        question: "True or False: Students sometimes incorrectlymix 'by yourself' and 'on your own' together.",
         answers: [
-            ["True", true, "Correct!"],
+            ["True", true, "Correct! They say 'by your own' when they should say 'on your own'."],
             ["False", false, "Wrong."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'We fixed the car by our own.'",
-        answers: ["We fixed the car by ourselves", "on our own"]
-    }
+
 },
 
 // 0950 Reflexive Pronouns (Myself)
@@ -10995,7 +10962,7 @@ export const exerciseData = {
         question: "Is 'I saw me in the mirror' correct?",
         answers: [
             ["True", false, "Wrong. Should be 'I saw myself'."],
-            ["False", true, "Correct!"]
+            ["False", true, "Correct! Should be 'I saw myself'."]
         ]
     },
     3: {
@@ -11010,7 +10977,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'They enjoyed them at the party.'",
-        answers: ["They enjoyed themselves"]
+        answers: ["They enjoyed themselves", "themselves", "they enjoyed themselves at the party"]
     },
     5: {
         type: "radio",
@@ -11030,10 +10997,10 @@ export const exerciseData = {
     },
     7: {
         type: "radio",
-        question: "Which is correct for 'it'?",
+        question: "Which is the correct reflexive form for 'it'?",
         answers: [
             ["Itself", true, "Correct!"],
-            ["Its", false, "Wrong."]
+            ["Its", false, "Wrong. This is a possessive form, not reflexive."]
         ]
     },
     8: {
@@ -11068,8 +11035,8 @@ export const exerciseData = {
     },
     12: {
         type: "text_multi",
-        question: "Fix this: 'John looked at him in the mirror.' (meaning John saw his own face).",
-        answers: ["John looked at himself"]
+        question: "Fix this: 'John looked at hisself in the mirror.' (meaning John saw his own face).",
+        answers: ["John looked at himself", "himself", "at himself", "looked at himself", "John looked at himself in the mirror"]
     }
 },
 
@@ -11080,7 +11047,7 @@ export const exerciseData = {
         question: "Is 'I remember me the day' correct?",
         answers: [
             ["No, 'remember' is not reflexive in English.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["Yes.", false, "Wrong. 'Remember' is not reflexive in English."]
         ]
     },
     2: {
@@ -11104,7 +11071,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'I feel me better today.'",
-        answers: ["I feel better today", "I feel better"]
+        answers: ["I feel better today", "I feel better", "feel better"]
     },
     5: {
         type: "radio",
@@ -11139,8 +11106,8 @@ export const exerciseData = {
         type: "radio",
         question: "Is 'I am washing me' correct?",
         answers: [
-            ["No, just say 'I am washing'.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["No, just say 'I am washing'.", true, "Correct! 'Washing' is not reflexive in English."],
+            ["Yes.", false, "Wrong. 'Washing' is not reflexive in English."]
         ]
     },
     10: {
@@ -11148,23 +11115,12 @@ export const exerciseData = {
         question: "Identify correct English usage:",
         answers: [
             ["I sit down.", true, "Correct!"],
+            ["I sit me down.", false, "Wrong. 'Sit down' is not reflexive in English."],
             ["I worry about you.", true, "Correct!"],
             ["I worry me about you.", false, "Wrong."]
         ]
     },
-    11: {
-        type: "radio",
-        question: "True or False: In English, we only use reflexive pronouns if there is a special emphasis or if the action is unusual.",
-        answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
-        ]
-    },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'I am imagining me in Hawaii.'",
-        answers: ["I am imagining myself in Hawaii"]
-    }
+
 },
 
 // 0955 Existential There
@@ -11197,21 +11153,23 @@ export const exerciseData = {
     },
     4: {
         type: "text_multi",
-        question: "Correct the error: 'There is two apples on the table.'",
-        answers: ["There are two apples"]
+        question: "Correct the error: 'There is two apples'",
+        answers: ["There are two apples", "are", "There are"]
     },
     5: {
         type: "radio",
-        question: "What is the past tense of 'There is'?",
+        question: "What is the translation of 'Il y avait' in English?",
         answers: [
             ["There was", true, "Correct!"],
-            ["There had", false, "Wrong."]
+            ["It had", false, "Wrong. This is actually a German transfer error."],
+            ["It gave", false, "Wrong. This is actually a German transfer error."]
         ]
     },
     6: {
         type: "radio",
         question: "Fill in the blank: '______ a lot of noise last night.'",
         answers: [
+            ["It gave", false, "Wrong. This is actually a German transfer error."],
             ["There was", true, "Correct!"],
             ["It was", false, "Wrong (unless 'It' refers to a specific thing)."]
         ]
@@ -11224,16 +11182,12 @@ export const exerciseData = {
             ["Have there any eggs?", false, "Wrong."]
         ]
     },
-    8: {
-        type: "text_multi",
-        question: "Correct: 'It has a school in the village.'",
-        answers: ["There is a school in the village"]
-    },
+
     9: {
         type: "radio",
-        question: "Which verb does 'There' agree with?",
+        question: "In a phrase like 'There is...' or 'There are...', how do I choose between is and are?",
         answers: [
-            ["The noun that follows it.", true, "Correct!"],
+            ["Look at the noun that follows", true, "Correct! Use 'is' for singular nouns and 'are' for plural nouns that follow."],
             ["The word 'There'.", false, "Wrong."]
         ]
     },
@@ -11243,7 +11197,7 @@ export const exerciseData = {
         answers: [
             ["There were many cars.", false, "Correct."],
             ["There are a car.", true, "Incorrect."],
-            ["There's two car.", true, "Incorrect (common in speech, but grammatically wrong)."]
+            ["There's two cars.", true, "Incorrect (common in speech, but grammatically wrong)."]
         ]
     },
     11: {
@@ -11254,11 +11208,7 @@ export const exerciseData = {
             ["False", false, "Wrong."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'In my room, there has a big window.'",
-        answers: ["there is a big window"]
-    }
+
 },
 
 // 0960 Relative Pronouns (Who vs Which)
@@ -11292,7 +11242,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'The movie who I saw was great.'",
-        answers: ["The movie which I saw", "The movie that I saw"]
+        answers: ["The movie which I saw", "The movie that I saw", "which", "that", "which I saw", "that I saw", "the movie that I saw", "the movie which I saw"]
     },
     5: {
         type: "radio",
@@ -11306,31 +11256,24 @@ export const exerciseData = {
         type: "radio",
         question: "Fill in the blank: 'The keys ______ were on the table are gone.'",
         answers: [
-            ["which", true, "Correct!"],
-            ["who", false, "Wrong."]
+            ["that", true, "Correct! We can use 'that' for things."],
+            ["who", false, "Wrong. Use 'that' or 'which' for things."]
         ]
     },
     7: {
         type: "radio",
         question: "Can 'that' replace both 'who' and 'which' in defining clauses?",
         answers: [
-            ["Yes.", true, "Correct!"],
-            ["No.", false, "Wrong."]
+            ["Yes.", true, "Correct! 'That' can replace both 'who' and 'which'."],
+            ["No.", false, "Wrong. 'That' can replace both 'who' and 'which'."]
         ]
     },
     8: {
         type: "text_multi",
-        question: "Correct the error: 'People which smoke should go outside.'",
-        answers: ["People who smoke"]
+        question: "Correct the error: 'People which smoke should go outside'",
+        answers: ["People who smoke", "who", "that", "People that smoke", "People who smoke should go outside", "People that smoke should go outside"]
     },
-    9: {
-        type: "radio",
-        question: "Which is correct for a company?",
-        answers: [
-            ["The company which produced this...", true, "Correct!"],
-            ["The company who produced this...", true, "Correct! (Acceptable when treating a company as a group of people)."]
-        ]
-    },
+
     10: {
         type: "checkbox",
         question: "Identify the incorrect pronouns:",
@@ -11340,19 +11283,7 @@ export const exerciseData = {
             ["The box that is open.", false, "Correct."]
         ]
     },
-    11: {
-        type: "radio",
-        question: "True or False: In non-defining clauses (with commas), you MUST use 'who' or 'which', never 'that'.",
-        answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
-        ]
-    },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'The teacher which told us to study.'",
-        answers: ["The teacher who told us to study"]
-    }
+
 },
 
 // 0961 Relative Place (Where)

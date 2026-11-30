@@ -66,7 +66,13 @@ const FEATURED_TICKERS = new Set([
   'SPY', 'QQQ', 'VTI', 'GLD', 'USO', 'EWL', 'V', 'GS', 'JPM', 'BAC', 'NFLX', 'DIS', 'SPOT'
 ])
 
-const allAssets = Object.entries(marketDirectory).map(([ticker, details]) => ({
+const UNAVAILABLE_SPOT_METALS = new Set([
+  'XAG/USD', 'XPT/USD', 'XPD/USD'
+])
+
+const allAssets = Object.entries(marketDirectory)
+  .filter(([ticker]) => !UNAVAILABLE_SPOT_METALS.has(ticker.toUpperCase()))
+  .map(([ticker, details]) => ({
   ticker,
   name: details?.name || ticker,
   type: details?.type || 'STOCK',

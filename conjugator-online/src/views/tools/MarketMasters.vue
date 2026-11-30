@@ -2511,7 +2511,7 @@ const sectorDirectory = {
       { ticker: "XLE", name: "Energy Select Sector", shortName: "Energy Equities" },
       { ticker: "XAU/USD", name: "Gold Spot Price", shortName: "Gold Spot" },
       { ticker: "GLD", name: "SPDR Gold Shares", shortName: "Gold ETF" },
-      { ticker: "XAG", name: "Silver Spot Price Proxy", shortName: "Silver Proxy" }
+      // { ticker: "XAG", name: "Silver Spot Price Proxy", shortName: "Silver Proxy" }
     ]
   },
 }
