@@ -6054,7 +6054,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'She didn't chose'",
-        answers: ["She didn't choose", "didn't choose", "didnt choose", "did not choose", "she didnt choose", "she did not choose"]
+        answers: ["choose", "She didn't choose", "didn't choose", "didnt choose", "did not choose", "she didnt choose", "she did not choose"]
     },
     5: {
         type: "radio",
@@ -6072,7 +6072,7 @@ export const exerciseData = {
         answers: [
             ["did", false, "Wrong (there is no possible correct answer)."],
             ["do", false, "Wrong (there is no possible correct answer)."],
-            ["there is no possible correct answer", true, "Correct!"]
+            ["there is no possible correct answer; it is already wrong to use 'saw' in a negative.", true, "Correct!"]
         ]
     },
     7: {
@@ -6086,7 +6086,7 @@ export const exerciseData = {
     8: {
         type: "text_multi",
         question: "Correct the error: 'Do she goes?'",
-        answers: ["Does she go?"]
+        answers: ["Does she go?", "go"]
     },
     9: {
         type: "radio",
@@ -6109,14 +6109,14 @@ export const exerciseData = {
         type: "radio",
         question: "Can we say 'I didn't be'?",
         answers: [
-            ["No, 'be' is special (I was not).", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["No, 'be' is a special case (I was not).", true, "Correct!  The verb 'be' is exceptional and does not follow the usual do/does/did pattern."],
+            ["Yes.", false, "Wrong. The verb 'be' does not follow the usual do/does/did pattern."]
         ]
     },
     12: {
         type: "text_multi",
         question: "Fix this: 'They didn't liked the food.'",
-        answers: ["They didn't like the food", "didnt like", "didn't like", "did not like", "They did not like", "They didn't like", "They didnt like"]
+        answers: ["They didn't like the food", "didnt like", "didn't like", "did not like", "They did not like", "They didn't like", "They didnt like", "like"]
     }
 },
 
@@ -10586,9 +10586,9 @@ export const exerciseData = {
         type: "checkbox",
         question: "Identify incorrect object gender:",
         answers: [
-            ["Give the book to her.", false, "Correct (if 'her' is a person)."],
+            ["It's my sister's book. Give it back to her.", false, "Correct (if 'her' is a person)."],
             ["The book? He is on the table.", true, "Incorrect."],
-            ["My country and her history.", false, "Incorrect."]
+            ["I don't like this book because her size is inconvenient.", true, "Incorrect."]
         ]
     },
     11: {
@@ -11857,8 +11857,8 @@ export const exerciseData = {
         type: "radio",
         question: "Which form is correct?",
         answers: [
-            ["I came here for learn engineering.", true, "Correct!"],
-            ["I cam here to learn engineering.", false, "Wrong. Use 'for' with a gerund or a noun."]
+            ["I came here for learn engineering.", false, "Wrong. Use 'for' with a gerund (-ing) or a noun."],
+            ["I cam here to learn engineering.", true, "Correct! We use 'to' with an infinitive to express specific purpose."]
         ]
     },
     3: {
@@ -12513,7 +12513,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'I enjoy to swim.'",
-        answers: ["I enjoy swimming"]
+        answers: ["I enjoy swimming", "swimming", "enjoy swimming"]
     },
     5: {
         type: "radio",
@@ -12548,8 +12548,8 @@ export const exerciseData = {
         type: "radio",
         question: "Is 'He finished to read' correct?",
         answers: [
-            ["No, use 'finished reading'.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["No, use 'finished reading'.", true, "Correct! The verb 'finish' is followed by a gerund (-ing)."],
+            ["Yes.", false, "Wrong. The verb 'finish' should be followed by a gerund (-ing), not an infinitive."]
         ]
     },
     10: {
@@ -12561,18 +12561,10 @@ export const exerciseData = {
             ["Decide", false, "Wrong."]
         ]
     },
-    11: {
-        type: "radio",
-        question: "True or False: Using the infinitive after these verbs is a very frequent error for students.",
-        answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
-        ]
-    },
     12: {
         type: "text_multi",
         question: "Fix this: 'She suggested to go to the park.'",
-        answers: ["She suggested going"]
+        answers: ["She suggested going", "going", "suggested going", "She suggested going to the park"]
     }
 },
 
@@ -12582,8 +12574,8 @@ export const exerciseData = {
         type: "radio",
         question: "When a verb follows a preposition (in, at, for, about), what form must it be?",
         answers: [
-            ["Gerund (e.g., in learning)", true, "Correct!"],
-            ["Infinitive (e.g., in to learn)", false, "Wrong."]
+            ["Gerund (e.g., by learning)", true, "Correct! Prepositions are followed by gerunds."],
+            ["Infinitive (e.g., by learn)", false, "Wrong. Prepositions are not normally followed by infinitives."]
         ]
     },
     2: {
@@ -12600,13 +12592,13 @@ export const exerciseData = {
         answers: [
             ["Interested in buying.", true, "Correct!"],
             ["Good at singing.", true, "Correct!"],
-            ["Afraid of to fall.", false, "Wrong. (Afraid of falling)."]
+            ["Without to know.", false, "Wrong. (Afraid of falling)."]
         ]
     },
     4: {
         type: "text_multi",
         question: "Correct the error: 'He left without to say goodbye.'",
-        answers: ["without saying goodbye"]
+        answers: ["without saying goodbye", "without saying", "He left without saying goodbye"]
     },
     5: {
         type: "radio",
@@ -12621,7 +12613,8 @@ export const exerciseData = {
         question: "Fill in the blank: 'They succeeded ______ the job.'",
         answers: [
             ["in getting", true, "Correct!"],
-            ["to get", false, "Wrong."]
+            ["to get", false, "Wrong."],
+            ["in get", false, "Wrong. Should be 'in getting'."]
         ]
     },
     7: {
@@ -12629,7 +12622,8 @@ export const exerciseData = {
         question: "Which is correct?",
         answers: [
             ["I'm tired of waiting.", true, "Correct!"],
-            ["I'm tired to wait.", false, "Wrong."]
+            ["I'm tired to wait.", false, "Wrong."],
+            ["I'm tired of wait.", false, "Wrong. Should be 'I'm tired of waiting.'"]
         ]
     },
     8: {
@@ -12665,7 +12659,7 @@ export const exerciseData = {
     12: {
         type: "text_multi",
         question: "Fix this: 'She is thinking about to move to Berlin.'",
-        answers: ["about moving"]
+        answers: ["about moving", "moving", "She is thinking about moving", "She is thinking about moving to Berlin"]
     }
 },
 
@@ -13057,7 +13051,7 @@ export const exerciseData = {
         question: "Is 'I am used to drive on the left' correct?",
         answers: [
             ["No, use 'driving' after 'be used to'.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["Yes.", false, "Wrong. Use 'driving' after 'be used to'."]
         ]
     },
     3: {
@@ -13071,8 +13065,8 @@ export const exerciseData = {
     },
     4: {
         type: "text_multi",
-        question: "Correct the error: 'I am looking forward to hear from you.'",
-        answers: ["I am looking forward to hearing from you"]
+        question: "Correct the error: 'Looking forward to hear from you.'",
+        answers: ["Looking forward to hearing from you", "Looking forward to hearing", "hearing", "hearing from you", "to hearing"]
     },
     5: {
         type: "radio",
@@ -13084,10 +13078,10 @@ export const exerciseData = {
     },
     6: {
         type: "radio",
-        question: "Which is correct for a letter ending?",
+        question: "Which is correct?",
         answers: [
-            ["I look forward to your reply.", true, "Correct! (Noun is fine)."],
-            ["I look forward to replying.", true, "Correct! (Gerund is fine)."]
+            ["I look forward see you.", false, "Wrong! You need the gerund (-ing)."],
+            ["I look forward to seeing you.", true, "Correct! (Gerund is fine)."]
         ]
     },
     7: {
@@ -13100,7 +13094,7 @@ export const exerciseData = {
     },
     8: {
         type: "text_multi",
-        question: "What is the missing form: 'I'm used to ____ (eat) spicy food.'",
+        question: "What is the missing form: 'I'm not used to ____ (eat) spicy food.'",
         answers: ["eating"]
     },
     9: {
@@ -13116,8 +13110,8 @@ export const exerciseData = {
         question: "Identify correct usage:",
         answers: [
             ["Looking forward to seeing the result.", true, "Correct!"],
-            ["Used to live in a house.", false, "Wrong (Wait! 'I used to live' is past habit. 'I am used to living' is the current feeling)."],
-            ["He's used to his new job.", true, "Correct!"]
+            ["I used to be a doctor.", true, "Correct. We say 'used to + infinitive' for past habits. This is not the same as 'BE used to + -ing'."],
+            ["He's used to work at night.", false, "Wrong! It should be 'He's used to working at night.'"]
         ]
     },
     11: {
@@ -13128,11 +13122,6 @@ export const exerciseData = {
             ["False", false, "Wrong."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'We are looking forward to go on holiday.'",
-        answers: ["to going on holiday"]
-    }
 },
 
 // 1130 No Past Simple in Verb Complements (to went)
