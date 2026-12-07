@@ -236,8 +236,16 @@
                       </v-chip>
                     </td>
                     <td class="text-center">
-                      <v-btn size="small" color="primary" variant="outlined" prepend-icon="mdi-eye" @click="openTypeExamplesModal(label)">
-                        View ({{ dashboard.error_examples?.[label]?.length || 0 }})
+                      <v-btn
+                        size="small"
+                        color="primary"
+                        variant="outlined"
+                        prepend-icon="mdi-eye"
+                        :disabled="!(dashboard.error_examples?.[label]?.length)"
+                        @click="openTypeExamplesModal(label)"
+                      >
+                        View {{ dashboard.error_examples?.[label]?.length || 0 }}
+                        of {{ dashboard.error_counts[idx] }}
                       </v-btn>
                     </td>
                   </tr>
@@ -451,7 +459,6 @@ interface DashboardData {
   timeline_labels: string[];
   timeline_rounds: number[];
   timeline_hours: number[];
-  timeline_counts: number[];
   error_labels: string[];
   error_counts: number[];
   recent_active: Array<{ username: string; initials: string; time_ago: string }>;
@@ -463,6 +470,7 @@ interface DashboardData {
   best_verb_labels: string[];
   best_verb_rates: number[];
   error_examples: Record<string, ErrorExampleInstance[]>;
+  verb_error_examples: Record<string, ErrorExampleInstance[]>;
   verb_stats: Record<string, VerbStatItem>;
   total_labeled_errors: number;
 }

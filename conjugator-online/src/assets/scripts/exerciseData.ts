@@ -8920,8 +8920,8 @@ export const exerciseData = {
         type: "radio",
         question: "Where should an adverb usually go in a sentence with an object?",
         answers: [
-            ["After the object (e.g., speak German fluently).", true, "Correct!"],
-            ["Between the verb and the object (e.g., speak fluently German).", false, "Wrong."]
+            ["After the object (e.g., I speak German fluently).", true, "Correct!"],
+            ["Between the verb and the object (e.g., I speak fluently German).", false, "Wrong."]
         ]
     },
     2: {
@@ -8929,7 +8929,7 @@ export const exerciseData = {
         question: "Is 'I like very much pizza' correct?",
         answers: [
             ["True", false, "Wrong. Should be 'I like pizza very much'."],
-            ["False", true, "Correct!"]
+            ["False", true, "Correct! Should be 'I like pizza very much'."]
         ]
     },
     3: {
@@ -8942,9 +8942,12 @@ export const exerciseData = {
         ]
     },
     4: {
-        type: "text_multi",
-        question: "Correct the order: 'I wrote carefully the letter.'",
-        answers: ["I wrote the letter carefully"]
+        type: "text_radio",
+        question: "Choose the correct rule for word order in English sentences:",
+        answers: [
+            ["Always answer the question 'What' first, before you answer 'How', 'Where' or 'When'.", true, "Correct!"],
+            ["Always answer 'How', 'Where' or 'When' before 'What'.", false, "Wrong."]
+        ]
     },
     5: {
         type: "radio",
@@ -8971,16 +8974,19 @@ export const exerciseData = {
         ]
     },
     8: {
-        type: "text_multi",
-        question: "Correct this: 'He speaks every day English.'",
-        answers: ["He speaks English every day"]
+        type: "radio",
+        question: "True or false: Verbs ('eat') should be immiediately followed by their objects ('pizza') in a sentence.",
+        answers: [
+            ["True", true, "Correct! 'I eat pizza daily' is the proper word order, not 'I eat daily pizza'."],
+            ["False", false, "Wrong. 'I eat pizza daily' is the proper word order, not 'I eat daily pizza'."]
+        ]
     },
     9: {
         type: "radio",
         question: "Can an adverb ever come before the verb?",
         answers: [
             ["Yes (e.g., I often eat pizza), but not between the verb and object.", true, "Correct!"],
-            ["No.", false, "Wrong."]
+            ["No. It goes between the verb and the object.", false, "Wrong. This is the opposite of correct English word order."]
         ]
     },
     10: {
@@ -9000,11 +9006,7 @@ export const exerciseData = {
             ["False", false, "Wrong."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'We closed quickly the window.'",
-        answers: ["We closed the window quickly"]
-    }
+
 },
 
 // 0712 Preposition at the End
@@ -9013,16 +9015,17 @@ export const exerciseData = {
         type: "radio",
         question: "In natural English questions, where does the preposition usually go?",
         answers: [
-            ["At the end of the question.", true, "Correct!"],
-            ["At the beginning of the question.", false, "Wrong (this is formal/archaic)."]
+            ["At the end of the question.", true, "Correct! Say 'Who are you talking to?', not 'To whom are you talking?'."],
+            ["At the beginning of the question.", false, "Wrong. Say 'Who are you talking to?', not 'To whom are you talking?'."]
         ]
     },
     2: {
         type: "radio",
         question: "Which is the most natural way to ask a question?",
         answers: [
-            ["Who are you talking to?", true, "Correct!"],
-            ["To whom are you talking?", false, "Wrong (too formal for most contexts)."]
+            ["What are you talking about?", true, "Correct!"],
+            ["About what are you talking?", false, "Wrong."],
+            ["What about are you talking?", false, "Wrong."]
         ]
     },
     3: {
@@ -9035,24 +9038,27 @@ export const exerciseData = {
         ]
     },
     4: {
-        type: "text_multi",
-        question: "Correct the order: 'About what are you thinking?'",
-        answers: ["What are you thinking about?"]
+        type: "radio",
+        question: "Which is correct?",
+        answers: [
+            ["This is the book I was telling you about.", true, "Correct!"],
+            ["This is the book about which I was telling you.", false, "Wrong."]
+        ]
     },
     5: {
         type: "radio",
-        question: "Does the same rule apply to relative clauses (e.g., 'the man I spoke to')?",
+        question: "Is the rule about preposition positions the same in relative clauses: the preposition goes at the end?",
         answers: [
-            ["Yes, the preposition usually goes after the verb.", true, "Correct!"],
-            ["No.", false, "Wrong."]
+            ["No. In relative clauses, prepositions appear at the beginning: 'the book about which I was talking.'", false, "False."],
+            ["Yes. The preposition goes at the end in questions and in relative clauses: 'the book I was talking about.'", true, "Correct!"]
         ]
     },
     6: {
         type: "radio",
-        question: "Fill in the blank: 'This is the book I was telling you ______.'",
+        question: "Which is correct?",
         answers: [
-            ["about", true, "Correct!"],
-            ["of", false, "Wrong."]
+            ["This is what we hired you for.", true, "Correct! The preposition 'for' goes at the end."],
+            ["This is for what we hired you.", false, "Wrong. The preposition 'for' should go at the end."]
         ]
     },
     7: {
@@ -9065,7 +9071,7 @@ export const exerciseData = {
     },
     8: {
         type: "text_multi",
-        question: "Correct: 'For who is this gift?'",
+        question: "Correct: 'For who is this gift?' Write the entire question.",
         answers: ["Who is this gift for?"]
     },
     9: {
@@ -9073,7 +9079,7 @@ export const exerciseData = {
         question: "Is it technically 'wrong' to put the preposition at the start?",
         answers: [
             ["No, but it sounds very unnatural in spoken English.", true, "Correct!"],
-            ["Yes, it's a major error.", false, "Wrong."]
+            ["Yes, it's a critical error.", false, "Wrong."]
         ]
     },
     10: {
@@ -9095,7 +9101,7 @@ export const exerciseData = {
     },
     12: {
         type: "text_multi",
-        question: "Fix this: 'In which house do you live?'",
+        question: "Fix this: 'In which house do you live?' Write the entire question.",
         answers: ["Which house do you live in?"]
     }
 },
@@ -9104,7 +9110,7 @@ export const exerciseData = {
 "0713": {
     1: {
         type: "radio",
-        question: "In a content clause (e.g., 'I know where...'), do you use the question word order (A-S-P)?",
+        question: "In a content clause (e.g., 'I know where [content clause]'), do you use the question word order?",
         answers: [
             ["No, use the statement word order (S-P).", true, "Correct!"],
             ["Yes, because it starts with a question word.", false, "Wrong."]
