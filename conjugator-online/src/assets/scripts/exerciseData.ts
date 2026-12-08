@@ -9112,16 +9112,16 @@ export const exerciseData = {
         type: "radio",
         question: "In a content clause (e.g., 'I know where [content clause]'), do you use the question word order?",
         answers: [
-            ["No, use the statement word order (S-P).", true, "Correct!"],
-            ["Yes, because it starts with a question word.", false, "Wrong."]
+            ["No, use declarative word order ('I don't know WHERE SHE IS').", true, "Correct! Declarative word order is used in content clauses."],
+            ["Yes, use question word order: 'I don't know WHERE IS SHE'.", false, "Wrong. Inversion is not used in content clauses."]
         ]
     },
     2: {
         type: "radio",
         question: "Which is correct?",
         answers: [
-            ["I don't know where he is.", true, "Correct!"],
-            ["I don't know where is he.", false, "Wrong."]
+            ["I don't know what it costs.", true, "Correct! Use declarative word order in content clauses."],
+            ["I don't know what does it cost.", false, "Wrong. Question structure/inversion is not used in content clauses."]
         ]
     },
     3: {
@@ -9136,7 +9136,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'Tell me where did you go.'",
-        answers: ["Tell me where you went"]
+        answers: ["Tell me where you went", "where you went", "you went"]
     },
     5: {
         type: "radio",
@@ -9150,22 +9150,22 @@ export const exerciseData = {
         type: "radio",
         question: "Which is correct?",
         answers: [
-            ["Do you know how old she is?", true, "Correct!"],
-            ["Do you know how old is she?", false, "Wrong."]
+            ["Do you know how old she is?", true, "Correct! Use declarative word order in content clauses."],
+            ["Do you know how old is she?", false, "Wrong. Use declarative word order in content clauses."]
         ]
     },
     7: {
         type: "radio",
         question: "Does the main sentence being a question change the order of the content clause?",
         answers: [
-            ["No, the content clause always stays in statement order.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["No, the content clause always stays in statement (declarative) order.", true, "Correct!"],
+            ["Yes, you need to write the content clause in question order.", false, "Wrong. Content clauses always use declarative word order."]
         ]
     },
     8: {
         type: "text_multi",
         question: "Correct: 'She asked why was I late.'",
-        answers: ["She asked why I was late"]
+        answers: ["She asked why I was late", "why I was late", "why i was late", "I was late", "i was late", "I was", "i was", "why i was", "why I was"]
     },
     9: {
         type: "radio",
@@ -9181,22 +9181,19 @@ export const exerciseData = {
         answers: [
             ["I know who he is.", false, "Correct."],
             ["I know who is he.", true, "Incorrect."],
-            ["I know why he left.", false, "Correct."]
+            ["I know why he left.", false, "Correct."],
+            ["I know why did he leave.", true, "Incorrect. Content clauses always use declarative word order."]
         ]
     },
     11: {
         type: "radio",
-        question: "True or False: Using question order inside a normal sentence is a very common 'transfer' error.",
+        question: "What is a content clause?",
         answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
+            ["A clause that provides additional information within a sentence.", true, "Correct!"],
+            ["The main part of the sentence.", false, "Wrong."]
         ]
-    },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'I don't know where is the station.'",
-        answers: ["I don't know where the station is"]
     }
+
 },
 
 // 0714 Defining vs Non-defining Relative Clauses (Commas)
@@ -9205,16 +9202,16 @@ export const exerciseData = {
         type: "radio",
         question: "Which type of relative clause requires commas?",
         answers: [
-            ["Non-defining (extra information).", true, "Correct!"],
-            ["Defining (essential information).", false, "Wrong."]
+            ["Non-defining (extra information).", true, "Correct! Non-defining clauses use commas."],
+            ["Defining (essential information).", false, "Wrong. Defining clauses do not use commas."]
         ]
     },
     2: {
         type: "radio",
         question: "Is 'The car that I bought is blue' correct without commas?",
         answers: [
-            ["True", true, "Correct! It defines which car."],
-            ["False", false, "Wrong."]
+            ["True", true, "Correct! It defines which car, so a comma is not needed."],
+            ["False", false, "Wrong. A defining clause does not use commas."]
         ]
     },
     3: {
@@ -9236,7 +9233,8 @@ export const exerciseData = {
         question: "Fill in the blank: 'London ______ is the capital of the UK, is huge.'",
         answers: [
             [", which", true, "Correct!"],
-            ["which", false, "Wrong (needs commas)."]
+            ["which", false, "Wrong (needs commas)."],
+            [", that", false, "Wrong ('that' is not used in non-defining clauses)."]
         ]
     },
     6: {
@@ -9252,13 +9250,16 @@ export const exerciseData = {
         question: "Can you use 'that' in a non-defining clause (with commas)?",
         answers: [
             ["No, use 'which' or 'who'.", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["Yes.", false, "Wrong. 'That' is reserved for defining clauses without commas."]
         ]
     },
     8: {
-        type: "text_multi",
-        question: "Correct the punctuation: 'The man, who stole the money, was caught.' (Defining)",
-        answers: ["The man who stole the money was caught"]
+        type: "radio",
+        question: "Is this correct: 'The man, who stole the money, was caught.'",
+        answers: [
+            ["Yes", false, "Wrong. Defining clauses do not use commas."],
+            ["No", true, "Correct! The correct sentence is: 'The man who stole the money was caught.'"]
+        ]
     },
     9: {
         type: "radio",
@@ -9286,9 +9287,13 @@ export const exerciseData = {
         ]
     },
     12: {
-        type: "text_multi",
-        question: "Fix this: 'Apple which was founded by Steve Jobs is a big company.'",
-        answers: ["Apple, which was founded by Steve Jobs, is a big company"]
+        type: "text_radio",
+        question: "How do you fix this: 'Apple which was founded by Steve Jobs is a big company.'",
+        answers: [
+            ["Apple, which was founded by Steve Jobs, is a big company", true, "Correct!"],
+            ["Apple which was founded by Steve Jobs is a big company", false, "Wrong. Needs commas for the non-defining clause."],
+            ["Nothing to fix", false, "Wrong. The sentence needs commas for the non-defining clause."]
+        ]
     }
 },
 
@@ -9314,6 +9319,7 @@ export const exerciseData = {
         type: "checkbox",
         question: "Identify the correct usage:",
         answers: [
+            ["The price raised", false, "Wrong! (Needs an object)."],
             ["He raised the price.", true, "Correct!"],
             ["The price rose.", true, "Correct!"],
             ["He rose his hand.", false, "Wrong."]
@@ -9329,14 +9335,6 @@ export const exerciseData = {
         question: "What is the past tense of 'raise'?",
         answers: ["raised"]
     },
-    6: {
-        type: "radio",
-        question: "Fill in the blank: 'Please ______ if you have a question.'",
-        answers: [
-            ["speak up", true, "Correct! (Intransitive)."],
-            ["say", false, "Wrong (Needs an object)."]
-        ]
-    },
     7: {
         type: "radio",
         question: "Which verb means 'to go up by itself'?",
@@ -9348,7 +9346,7 @@ export const exerciseData = {
     8: {
         type: "text_multi",
         question: "Correct the error: 'They raised from their seats.'",
-        answers: ["They rose from their seats"]
+        answers: ["They rose from their seats", "rose", "they rose", "rose from their seats"]
     },
     9: {
         type: "radio",
@@ -9359,27 +9357,21 @@ export const exerciseData = {
         ]
     },
     10: {
-        type: "checkbox",
-        question: "Identify the INTRANSITIVE verbs (no object):",
+        type: "radio",
+        question: "Which verb is intransitive (does not take an object)?",
         answers: [
-            ["Arrive", true, "Correct!"],
-            ["Sleep", true, "Correct!"],
-            ["Tell", false, "Wrong (Needs an object)."]
+            ["Lie (e.g., I lie down).", true, "Correct!"],
+            ["Lay (e.g., I lay the book down).", false, "Wrong! (Transitive)."]
         ]
     },
     11: {
         type: "radio",
         question: "True or False: A transitive verb MUST have an object to be complete.",
         answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
+            ["True", true, "Correct! For example 'I lay the book on the table.'"],
+            ["False", false, "Wrong. A transitive verb needs an object to be complete."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'The smoke was raising into the air.'",
-        answers: ["The smoke was rising"]
-    }
 },
 
 // 0716 Monotransitive vs Ditransitive (Tell vs Say)

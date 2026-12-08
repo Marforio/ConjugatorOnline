@@ -263,7 +263,7 @@
           <v-card variant="outlined" class="border-grey-lighten-2 rounded-lg h-100">
             <v-card-title class="bg-grey-lighten-4 font-weight-bold text-subtitle-1 py-3">
               <v-icon icon="mdi-chart-bar" color="error" class="mr-2"></v-icon>
-              Most Problematic Irregular Verbs (Top 20)
+              Most Problematic Irregular Verbs (Focus on irreg form)
             </v-card-title>
             <v-card-text class="pa-4 d-flex align-center justify-center" style="height: 420px;">
               <canvas id="irregVerbChart"></canvas>
@@ -277,7 +277,7 @@
           <v-card variant="outlined" class="border-grey-lighten-2 rounded-lg">
             <v-card-title class="bg-red-lighten-5 text-red-darken-3 font-weight-bold text-subtitle-1 py-3">
               <v-icon icon="mdi-trending-down" class="mr-2"></v-icon>
-              Lowest Verb Success Rates (Top 20)
+              Lowest Irreg Verb Success Rates (All Tenses and Sentences)
             </v-card-title>
             <v-card-text class="pa-4" style="height: 350px;">
               <canvas id="worstVerbsChart"></canvas>
@@ -289,7 +289,7 @@
           <v-card variant="outlined" class="border-grey-lighten-2 rounded-lg">
             <v-card-title class="bg-green-lighten-5 text-green-darken-3 font-weight-bold text-subtitle-1 py-3">
               <v-icon icon="mdi-trending-up" class="mr-2"></v-icon>
-              Highest Verb Success Rates (Top 20)
+              Highest Irreg Verb Success Rates (All Tenses and Sentences)
             </v-card-title>
             <v-card-text class="pa-4" style="height: 350px;">
               <canvas id="bestVerbsChart"></canvas>
@@ -326,26 +326,58 @@
 
               <v-expand-transition>
                 <div v-if="lookupResult" class="mt-4 pa-4 rounded-lg border bg-grey-lighten-5 border-grey-lighten-3">
-                  <v-row class="text-center">
-                    <v-col cols="4" sm="3" md="2">
-                      <div class="text-caption text-grey text-uppercase">Total Attempts</div>
-                      <div class="text-h5 font-weight-bold">{{ lookupResult.total }}</div>
-                    </v-col>
-                  </v-row>
-                  
-                  <div class="mt-4" v-if="verbSearchQuery && verbSearchQuery.trim() && dashboard?.error_examples?.[verbSearchQuery.trim().toLowerCase()]?.length">
-                    <div class="text-subtitle-2 font-weight-bold text-grey-darken-3 mb-2">Student Error Logs for this Verb:</div>
-                    <v-list density="compact" variant="outlined" class="rounded-md overflow-y-auto pa-0" style="max-height: 250px;">
-                      <v-list-item v-for="(ex, i) in dashboard.error_examples[verbSearchQuery.trim().toLowerCase()]" :key="i" class="border-b py-2 text-caption">
-                        <div class="d-flex justify-space-between font-weight-bold">
-                          <span>#{{ i+1 }} - {{ ex.tense }} ({{ ex.person }}, {{ ex.sentence_type }})</span>
-                          <span class="text-grey font-monospace">{{ ex.student }}</span>
-                        </div>
-                        <div class="mt-1">User input: <v-chip size="x-small" color="error" label class="font-weight-bold">{{ ex.user_answer || '(blank)' }}</v-chip></div>
-                        <div class="mt-1">Acceptable forms: <v-chip v-for="ans in ex.acceptable_answers" :key="ans" size="x-small" color="success" label class="mr-1 font-weight-medium">{{ ans }}</v-chip></div>
-                      </v-list-item>
-                    </v-list>
+                  <div class="d-flex flex-wrap ga-4 mb-3">
+                    <div><span class="text-caption text-grey text-uppercase">Past simple</span><div class="font-weight-bold">{{ lookupResult.past_simple }}</div></div>
+                    <div><span class="text-caption text-grey text-uppercase">Past participle</span><div class="font-weight-bold">{{ lookupResult.past_participle }}</div></div>
                   </div>
+
+                  <v-progress-linear v-if="verbDetailLoading" indeterminate class="mb-3" />
+
+                  <template v-else-if="verbDetail">
+                    <div v-if="!verbDetail.total" class="text-grey">No attempts recorded for this verb yet.</div>
+                    <template v-else>
+                      <v-row class="text-center mb-2">
+                        <v-col cols="6" md="3"><div class="text-caption text-grey text-uppercase">Success rate</div><div class="text-h5 font-weight-bold">{{ verbDetail.success_rate }}%</div><div class="text-caption">{{ verbDetail.correct }}/{{ verbDetail.total }} correct</div></v-col>
+                        <v-col cols="6" md="3"><div class="text-caption text-grey text-uppercase">Students</div><div class="text-h5 font-weight-bold">{{ verbDetail.students }}</div></v-col>
+                        <v-col cols="6" md="3"><div class="text-caption text-grey text-uppercase">Avg. time</div><div class="text-h5 font-weight-bold">{{ verbDetail.avg_time ?? '—' }}s</div></v-col>
+                        <v-col cols="6" md="3"><div class="text-caption text-grey text-uppercase">Errors</div><div class="text-h5 font-weight-bold">{{ verbDetail.incorrect }}</div></v-col>
+                      </v-row>
+
+                      <v-row>
+                        <v-col cols="12" md="4" v-for="[title, rows] in [['By tense', verbDetail.by_tense], ['By sentence type', verbDetail.by_sentence_type], ['By person', verbDetail.by_person]]" :key="title">
+                          <div class="text-subtitle-2 font-weight-bold mb-1">{{ title }}</div>
+                          <div v-for="r in rows" :key="r.label" class="d-flex justify-space-between text-caption border-b py-1">
+                            <span>{{ r.label }}</span>
+                            <span class="font-monospace">{{ r.accuracy_pct }}% ({{ r.correct }}/{{ r.total }})</span>
+                          </div>
+                        </v-col>
+                      </v-row>
+
+                      <div v-if="verbDetail.common_wrong_answers.length" class="mt-3">
+                        <div class="text-subtitle-2 font-weight-bold mb-1">Most common wrong answers</div>
+                        <v-chip v-for="w in verbDetail.common_wrong_answers" :key="w.answer" size="small" color="error" label class="mr-1 mb-1">{{ w.answer }} ×{{ w.count }}</v-chip>
+                      </div>
+
+                      <div v-if="verbDetail.error_types.length" class="mt-3">
+                        <div class="text-subtitle-2 font-weight-bold mb-1">Error types</div>
+                        <v-chip v-for="e in verbDetail.error_types" :key="e.label" size="small" color="info" variant="tonal" class="mr-1 mb-1">{{ e.label }} ×{{ e.count }}</v-chip>
+                      </div>
+
+                      <div v-if="verbDetail.recent_errors.length" class="mt-3">
+                        <div class="text-subtitle-2 font-weight-bold mb-1">Recent mistakes</div>
+                        <v-list density="compact" variant="outlined" class="pa-0 overflow-y-auto" style="max-height: 250px;">
+                          <v-list-item v-for="(ex, i) in verbDetail.recent_errors" :key="i" class="border-b text-caption">
+                            <div class="d-flex justify-space-between font-weight-bold">
+                              <span>{{ ex.tense }} ({{ ex.person }}, {{ ex.sentence_type }})</span>
+                              <span class="text-grey font-monospace">{{ ex.student }}</span>
+                            </div>
+                            <div class="mt-1">Answered: <v-chip size="x-small" color="error" label>{{ ex.user_answer || '(blank)' }}</v-chip>
+                              Expected: <v-chip v-for="a in ex.acceptable_answers" :key="a" size="x-small" color="success" label class="mr-1">{{ a }}</v-chip></div>
+                          </v-list-item>
+                        </v-list>
+                      </div>
+                    </template>
+                  </template>
                 </div>
               </v-expand-transition>
             </v-card-text>
@@ -465,12 +497,12 @@ interface DashboardData {
   difficult_combinations: Array<{ verb: string; tense: string; person: string; sentence_type: string; error_count: number; total_attempts?: number; error_rate?: number }>;
   irreg_verb_labels: string[];
   irreg_verb_counts: number[];
+  irreg_verb_details?: Record<string, { samples: string[]; correct: number; total: number; }>;
   worst_verb_labels: string[];
   worst_verb_rates: number[];
   best_verb_labels: string[];
   best_verb_rates: number[];
   error_examples: Record<string, ErrorExampleInstance[]>;
-  verb_error_examples: Record<string, ErrorExampleInstance[]>;
   verb_stats: Record<string, VerbStatItem>;
   total_labeled_errors: number;
 }
@@ -518,6 +550,8 @@ const leaderboardTab = ref<'volume' | 'accuracy' | 'health'>('volume');
 const globalIrregularVerbsMap = ref<Record<string, { past_simple: string; past_participle: string }>>({});
 const verbSearchQuery = ref('');
 const lookupResult = ref<any>(null);
+const verbDetail = ref<any>(null);
+const verbDetailLoading = ref(false);
 
 // Modal Trace States
 const examplesDialog = ref(false);
@@ -602,34 +636,28 @@ function selectVerbLookup(verb: string) {
 }
 
 // Real-time Dashboard Dictionary Verb Matrix Search Lookup
-const executeVerbMetricsLookup = () => {
+const executeVerbMetricsLookup = async () => {
   const query = verbSearchQuery.value.trim().toLowerCase();
-  if (!query || !dashboard.value?.verb_stats) {
+  const baseline = globalIrregularVerbsMap.value[query];
+  if (!query || !baseline) {
     lookupResult.value = null;
+    verbDetail.value = null;
     return;
   }
-  const match = dashboard.value.verb_stats[query];
-  const baseline = globalIrregularVerbsMap.value[query];
-
-  if (match) {
-    const { past_simple, past_participle, ...rest } = match;
-    lookupResult.value = { 
-      verb: query, 
-      past_simple: past_simple || baseline?.past_simple || '—',
-      past_participle: past_participle || baseline?.past_participle || '—',
-      ...rest
-    };
-  } else if (baseline) {
-    lookupResult.value = {
-      verb: query,
-      past_simple: baseline.past_simple,
-      past_participle: baseline.past_participle,
-      success_rate: 100, total: 0, correct: 0, incorrect: 0
-    };
-  } else {
-    lookupResult.value = null;
+  lookupResult.value = { verb: query, past_simple: baseline.past_simple, past_participle: baseline.past_participle };
+  verbDetailLoading.value = true;
+  try {
+    const res = await api.get('/conjugator-dashboard/verb-detail/', {
+      params: { verb: query, course: selectedCourse.value }
+    });
+    verbDetail.value = res.data;
+  } catch {
+    verbDetail.value = null;
+  } finally {
+    verbDetailLoading.value = false;
   }
 };
+watch(selectedCourse, () => { verbDetail.value = null; lookupResult.value = null; });
 
 // Open Category List Examples Modal Instance
 const openTypeExamplesModal = (errorType: string) => {
@@ -737,6 +765,32 @@ function renderChartGraphics() {
 }
 
 // Secondary Extended Matrix Graphs Compilations Mapping
+const verbRateChartOptions = (): any => ({
+  indexAxis: 'y',
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      callbacks: {
+        label: (ctx: any) => {
+          const s = dashboard.value?.verb_stats?.[ctx.label];
+          const rate = Number(ctx.parsed.x).toFixed(1);
+          return s ? `${rate}% success — ${s.correct} correct / ${s.total} attempts` : `${rate}%`;
+        }
+      }
+    }
+  },
+  scales: {
+    x: {
+      min: 0, max: 100,
+      title: { display: true, text: 'Success rate = correct answers ÷ total attempts (all tenses, persons and sentence types)' },
+      ticks: { callback: (v: any) => v + '%' }
+    },
+    y: { title: { display: true, text: 'Irregular verb' } }
+  }
+});
+
 const extendRenderGraphicsMatrix = () => {
   if (!dashboard.value) return;
 
@@ -752,7 +806,40 @@ const extendRenderGraphicsMatrix = () => {
         labels: dashboard.value.irreg_verb_labels,
         datasets: [{ label: 'Error Incidents', data: dashboard.value.irreg_verb_counts, backgroundColor: 'rgba(239, 68, 68, 0.85)', borderRadius: 4 }]
       },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `Classified irregular-form errors: ${ctx.parsed.y}`,
+              afterBody: (items) => {
+                const verb = items[0]?.label;
+                const detail = verb ? dashboard.value?.irreg_verb_details?.[verb] : undefined;
+                if (!detail) return [];
+
+                const accuracy = detail.total
+                  ? `${(detail.correct / detail.total * 100).toFixed(1)}% (${detail.correct}/${detail.total})`
+                  : 'No graded attempts';
+
+                return [
+                  `Whole-answer accuracy on required-form prompts: ${accuracy}`,
+                  'Sample wrong answers:',
+                  ...(detail.samples.length ? detail.samples : ['None available']),
+                ];
+              },
+            },
+          },
+        },
+        scales: {
+          x: { title: { display: true, text: 'Irregular verb' } },
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Classified irregular-form errors' },
+          },
+        },
+      }
     });
   }
 
@@ -764,7 +851,7 @@ const extendRenderGraphicsMatrix = () => {
         labels: dashboard.value.worst_verb_labels,
         datasets: [{ label: 'Accuracy Rating', data: dashboard.value.worst_verb_rates, backgroundColor: 'rgba(249, 115, 22, 0.85)', borderRadius: 4 }]
       },
-      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 100, ticks: { callback: v => v + '%' } } } }
+      options: verbRateChartOptions()
     });
   }
 
@@ -776,7 +863,7 @@ const extendRenderGraphicsMatrix = () => {
         labels: dashboard.value.best_verb_labels,
         datasets: [{ label: 'Accuracy Rating', data: dashboard.value.best_verb_rates, backgroundColor: 'rgba(34, 197, 94, 0.85)', borderRadius: 4 }]
       },
-      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 100, ticks: { callback: v => v + '%' } } } }
+      options: verbRateChartOptions()
     });
   }
 };
