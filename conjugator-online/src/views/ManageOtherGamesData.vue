@@ -140,6 +140,12 @@
               </h2>
               <div :id="'collapse-' + cleanSelector(gameName)" class="accordion-collapse collapse" :class="{ show: idx === 0 }" data-bs-parent="#gamesSummaryAccordion">
                 <div class="accordion-body p-0 bg-light-subtle">
+                  <div class="d-flex justify-content-end px-4 py-2 border-bottom bg-white">
+                    <v-btn size="small" color="error" variant="tonal" prepend-icon="mdi-close-circle-outline"
+                          @click="openWrongAnswers(String(gameName))">
+                      Wrong answer data
+                    </v-btn>
+                  </div>
                   <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                       <thead class="table-light">
@@ -197,6 +203,59 @@
         </div>
       </div>
     </div>
+
+    <v-dialog v-model="wrongDialog" max-width="900px" scrollable>
+      <v-card rounded="lg">
+        <v-card-title class="pa-4 bg-error text-white font-weight-bold">
+          <v-icon icon="mdi-close-circle-outline" class="mr-2" />
+          Wrong answer data: {{ wrongGame }}
+        </v-card-title>
+        <v-card-text class="pa-4" style="max-height: 600px;">
+          <div v-if="wrongLoading" class="text-center pa-6"><v-progress-circular indeterminate color="error" /></div>
+          <div v-else-if="wrongError" class="text-error">{{ wrongError }}</div>
+          <template v-else-if="wrongData">
+            <div v-if="!wrongData.prompts.length" class="text-center text-muted py-6">No wrong answers recorded for this game.</div>
+            <template v-else>
+              <div class="text-subtitle-2 font-weight-bold mb-2">
+                Most frequently missed prompts ({{ wrongData.total_wrong }} wrong answers in total)
+              </div>
+              <v-table density="compact" class="mb-6">
+                <thead>
+                  <tr><th>#</th><th>Prompt</th><th>Expected</th><th class="text-center">Wrong / attempts</th><th>Common wrong answers</th></tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(p, i) in wrongData.prompts" :key="p.question">
+                    <td>{{ i + 1 }}</td>
+                    <td class="font-weight-bold">{{ p.question }}</td>
+                    <td><v-chip v-for="a in p.correct_answers" :key="a" size="x-small" color="success" label class="mr-1">{{ a }}</v-chip></td>
+                    <td class="text-center font-monospace">{{ p.wrong_count }} / {{ p.total_attempts }} ({{ p.error_rate }}%)</td>
+                    <td><v-chip v-for="w in p.common_wrong_answers" :key="w.answer" size="x-small" color="error" label class="mr-1">{{ w.answer }} ×{{ w.count }}</v-chip></td>
+                  </tr>
+                </tbody>
+              </v-table>
+
+              <div class="text-subtitle-2 font-weight-bold mb-2">Sample of wrong answers ({{ wrongData.samples.length }})</div>
+              <v-list density="compact" variant="outlined" class="pa-0">
+                <v-list-item v-for="(s, i) in wrongData.samples" :key="i" class="border-b text-caption">
+                  <div class="d-flex justify-space-between font-weight-bold">
+                    <span>{{ s.question }}</span>
+                    <span class="text-grey font-monospace">{{ s.student }} · {{ s.date }}</span>
+                  </div>
+                  <div class="mt-1">
+                    Answered: <v-chip size="x-small" color="error" label>{{ s.user_answer }}</v-chip>
+                    Expected: <v-chip v-for="a in s.correct_answers" :key="a" size="x-small" color="success" label class="mr-1">{{ a }}</v-chip>
+                  </div>
+                </v-list-item>
+              </v-list>
+            </template>
+          </template>
+        </v-card-text>
+        <v-card-actions class="pa-4 justify-end bg-grey-lighten-4">
+          <v-btn color="primary" variant="elevated" class="px-6" @click="wrongDialog = false">Close</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
   </div>
 </template>
 
@@ -226,10 +285,24 @@ interface DashboardPayload {
   recent_active_students: Array<{ username: string; initials: string | null; time_ago: string }>;
   grouped_stats: Record<string, GamePerformanceRow[]>;
 }
+interface WrongAnswerData {
+  game_name: string;
+  total_wrong: number;
+  prompts: Array<{
+    question: string; wrong_count: number; total_attempts: number; error_rate: number | null;
+    correct_answers: string[]; common_wrong_answers: Array<{ answer: string; count: number }>;
+  }>;
+  samples: Array<{ question: string; user_answer: string; correct_answers: string[]; student: string; date: string }>;
+}
 
 const dashboard = ref<DashboardPayload | null>(null);
 const loading = ref(false);
 const error = ref<string | null>(null);
+const wrongDialog = ref(false);
+const wrongLoading = ref(false);
+const wrongError = ref<string | null>(null);
+const wrongGame = ref('');
+const wrongData = ref<WrongAnswerData | null>(null);
 
 async function loadDashboardData() {
   loading.value = true;
@@ -245,6 +318,25 @@ async function loadDashboardData() {
     loading.value = false;
   }
 }
+
+async function openWrongAnswers(gameName: string) {
+  wrongGame.value = gameName;
+  wrongData.value = null;
+  wrongError.value = null;
+  wrongLoading.value = true;
+  wrongDialog.value = true;
+  try {
+    const res = await api.get<WrongAnswerData>('/other-games-dashboard/wrong-answers/', {
+      params: { game_name: gameName }
+    });
+    wrongData.value = res.data;
+  } catch (err: any) {
+    wrongError.value = err.response?.data?.detail || 'Failed to load wrong answer data.';
+  } finally {
+    wrongLoading.value = false;
+  }
+}
+
 
 // Replaces whitespace/special characters from string inputs to construct valid template ID tags selectors
 function cleanSelector(gameName: string): string {

@@ -9303,8 +9303,8 @@ export const exerciseData = {
         type: "radio",
         question: "Which verb requires a direct object?",
         answers: [
-            ["Raise (e.g., Raise your hand).", true, "Correct! (Transitive)."],
-            ["Rise (e.g., The sun rises).", false, "Wrong! (Intransitive)."]
+            ["Raise (e.g., Raise your hand).", true, "Correct! ('Raise' requires an object)."],
+            ["Rise (e.g., Rise your hand).", false, "Wrong! ('Rise your hand' is incorrect)."]
         ]
     },
     2: {
@@ -9312,7 +9312,7 @@ export const exerciseData = {
         question: "Is 'The sun raises at 6 AM' correct?",
         answers: [
             ["True", false, "Wrong. Should be 'rises'."],
-            ["False", true, "Correct!"]
+            ["False", true, "Correct! It should be 'The sun rises at 6 AM'"]
         ]
     },
     3: {
@@ -9378,10 +9378,10 @@ export const exerciseData = {
 "0716": {
     1: {
         type: "radio",
-        question: "Which verb requires an indirect object (a person being told)?",
+        question: "Which verb requires an indirect object (a person as a recipient)?",
         answers: [
-            ["Tell (e.g., Tell me the truth).", true, "Correct!"],
-            ["Say (e.g., Say the truth).", false, "Wrong."]
+            ["Tell (e.g., Tell me the truth).", true, "Correct! We usually tell someone something."],
+            ["Say (e.g., Say the truth).", false, "Wrong. We usually say something, not to someone directly."]
         ]
     },
     2: {
@@ -9389,7 +9389,7 @@ export const exerciseData = {
         question: "Is 'He said me to go' correct?",
         answers: [
             ["True", false, "Wrong. Use 'He told me to go'."],
-            ["False", true, "Correct!"]
+            ["False", true, "Correct! 'Said' is usually followed by the content of what was said, not a person directly."]
         ]
     },
     3: {
@@ -9397,14 +9397,15 @@ export const exerciseData = {
         question: "Identify the correct usage:",
         answers: [
             ["I said hello.", true, "Correct!"],
-            ["I told hello.", false, "Wrong."],
-            ["I told him a story.", true, "Correct!"]
+            ["I told hello.", false, "Wrong. We usually tell SOMEONE something."],
+            ["I told him a story.", true, "Correct!"],
+            ["I said him a story.", false, "Wrong. We usually say SOMETHING, not to someone directly."]
         ]
     },
     4: {
         type: "text_multi",
-        question: "Correct the error: 'She said him that she was late.'",
-        answers: ["She told him that she was late"]
+        question: "Correct the error: 'She said him'",
+        answers: ["She told him", "told", "she told", "told him", "she said to him", "said to him", "to him"]
     },
     5: {
         type: "radio",
@@ -9414,33 +9415,30 @@ export const exerciseData = {
             ["No.", false, "Wrong."]
         ]
     },
-    6: {
-        type: "radio",
-        question: "Fill in the blank: 'Did you ______ the news?'",
-        answers: [
-            ["hear", true, "Correct!"],
-            ["listen", false, "Wrong (needs 'to')."]
-        ]
-    },
     7: {
         type: "radio",
-        question: "Which verb means 'to help someone remember'?",
+        question: "True or false: 'Remind' means 'to help SOMEONE remember'?",
         answers: [
-            ["Remind", true, "Correct! (e.g., Remind me)."],
-            ["Remember", false, "Wrong."]
+            ["True", true, "Correct! You need to say who is being reminded (e.g., 'Remind ME to call him')."],
+            ["False", false, "Wrong. You need to specify who is being reminded (e.g., 'Remind ME to call him')."]
         ]
     },
     8: {
-        type: "text_multi",
-        question: "Correct the error: 'I told that it was true.'",
-        answers: ["I said that it was true", "I told him that it was true"]
+        type: "checkbox",
+        question: "Which of the following are ditransitive verbs (requiring two objects)?",
+        answers: [
+            ["Give", true, "Correct! 'Give' takes two objects (e.g., 'Give him a gift')."],
+            ["Tell", true, "Correct! 'Tell' takes two objects (e.g., 'Tell me a story')."],
+            ["Remember", false, "Wrong. 'Remember' is not a ditransitive verb: 'I remember the story' has only one object."],
+            ["Remind", true, "Correct! 'Remind' takes two objects (e.g., 'Remind me to call him')."]
+        ]
     },
     9: {
         type: "radio",
-        question: "Which is a ditransitive verb (takes two objects)?",
+        question: "What is a ditransitive verb?",
         answers: [
-            ["Give", true, "Correct! (Give him a gift)."],
-            ["Explain", false, "Wrong (Explain to him...)."]
+            ["A verb that takes two objects (usually a person and a thing).", true, "Correct! Examples include 'give', 'tell', 'show'."],
+            ["A verb that only takes one object (usually a thing).", false, "Wrong. A ditransitive verb takes two objects."]
         ]
     },
     10: {
@@ -9448,23 +9446,19 @@ export const exerciseData = {
         question: "Identify the CORRECT ditransitive usage:",
         answers: [
             ["Show me the way.", true, "Correct!"],
-            ["Explain me the way.", false, "Wrong."],
-            ["Bring her a glass.", true, "Correct!"]
+            ["Can you remember me her name?", false, "Wrong. 'Remember' is not a ditransitive verb."],
+            ["Bring her a glass.", true, "Correct!"],
+            ["That reminds me of a good story.", true, "Correct!"]
         ]
     },
     11: {
         type: "radio",
-        question: "True or False: 'Tell' always needs to specify WHO is being told.",
+        question: "True or False: After 'say', we don't immediately say WHO is being told.",
         answers: [
-            ["True (usually).", true, "Correct!"],
-            ["False.", false, "Wrong."]
+            ["True", true, "Correct! After 'say', we usually don't immediately say who is being told (e.g., 'He said me the story' is incorrect)."],
+            ["False", false, "Wrong. After 'say', we usually don't immediately say who is being told: 'He said me the story' is incorrect."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'She said me her name.'",
-        answers: ["She told me her name"]
-    }
 },
 
 // 0717 Explain/Suggest/Recommend Construction
@@ -9478,11 +9472,12 @@ export const exerciseData = {
         ]
     },
     2: {
-        type: "radio",
-        question: "Which is the correct way to suggest something?",
+        type: "checkbox",
+        question: "Which are correct ways to suggest something?",
         answers: [
-            ["I suggest that you leave.", true, "Correct!"],
-            ["I suggest you to leave.", false, "Wrong."]
+            ["I suggest that you go to the movies.", true, "Correct!"],
+            ["I suggest going to the movies.", true, "Correct!"],
+            ["I suggest you to go to the movies.", false, "Wrong. We don't use 'you' immediately after 'suggest'."]
         ]
     },
     3: {
@@ -9491,20 +9486,15 @@ export const exerciseData = {
         answers: [
             ["He recommended me a book.", true, "Incorrect. Should be 'recommended a book to me'."],
             ["He recommended a book.", false, "Correct."],
-            ["She explained to me the situation.", true, "Incorrect word order. Use 'explained the situation to me'."]
+            ["She explained me the situation.", true, "Incorrect. Use 'explained the situation (to me)'."]
         ]
-    },
-    4: {
-        type: "text_multi",
-        question: "Correct the error: 'I suggest you to try this.'",
-        answers: ["I suggest that you try this", "I suggest trying this"]
     },
     5: {
         type: "radio",
-        question: "Where should the person (indirect object) go after 'present'?",
+        question: "With the verb 'present', is it better to say 'what' or 'to whom' immediately after the verb?",
         answers: [
-            ["After the direct object, with 'to'.", true, "Correct! (e.g., present the data to you)."],
-            ["Immediately after 'present'.", false, "Wrong."]
+            ["'What' immediately after 'present' (e.g., present the data to you).", true, "Correct!"],
+            ["'To whom' immediately after 'present' (e.g., present to you the data).", false, "Wrong. The person usually comes after the direct object with 'to'."]
         ]
     },
     6: {
@@ -9524,16 +9514,19 @@ export const exerciseData = {
         ]
     },
     8: {
-        type: "text_multi",
-        question: "Correct this: 'Can you suggest me a good hotel?'",
-        answers: ["Can you suggest a good hotel to me?", "Can you suggest a good hotel?"]
+        type: "radio",
+        question: "Which is the right way to open a presentation?",
+        answers: [
+            ["Hello, today I will present you my final project.", false, "Wrong. Don't use 'present you'; say 'present my final project'."],
+            ["Hello, today I will present my final project.", true, "Correct! We don't use 'you' with 'present' in this context."],
+        ]
     },
     9: {
         type: "radio",
         question: "Can 'suggest' be followed by an '-ing' form?",
         answers: [
             ["Yes (e.g., I suggest going now).", true, "Correct!"],
-            ["No.", false, "Wrong."]
+            ["No.", false, "Wrong. For example, 'I suggest going now' is correct."]
         ]
     },
     10: {
@@ -9542,32 +9535,27 @@ export const exerciseData = {
         answers: [
             ["Explain + thing + to + person", true, "Correct!"],
             ["Suggest + -ing", true, "Correct!"],
-            ["Recommend + person + thing", false, "Wrong."]
+            ["Explain + person + thing", false, "Wrong. Should be 'Explain + thing + to + person'."]
         ]
     },
     11: {
         type: "radio",
-        question: "True or False: Using 'me' or 'you' right after these verbs is a very common error for French/German speakers.",
+        question: "True or False: Using 'me' or 'you' right after 'explain', 'present', 'recommend' and 'suggest' is a very common error for French speakers.",
         answers: [
             ["True", true, "Correct!"],
             ["False", false, "Wrong."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'He presented us the new plan.'",
-        answers: ["He presented the new plan to us", "He presented the new plan"]
-    }
 },
 
 // 0721 Indirect Question Form
 "0721": {
     1: {
         type: "radio",
-        question: "In an indirect question (e.g., 'Do you know...?'), do you use the auxiliary 'do' in the second part?",
+        question: "In an indirect question (e.g., 'Do you know...? Does John have a car?'), do you use the auxiliary 'does' in the second part?",
         answers: [
-            ["No, it uses statement word order.", true, "Correct!"],
-            ["Yes, because it's still a question.", false, "Wrong."]
+            ["No, it uses statement word order: 'Do you know if John has a car?'.", true, "Correct! The embedded question follows statement word order without 'does'."],
+            ["Yes, because it's still a question: 'Do you know if John does have a car?'.", false, "Wrong. You can't have two question structures in the same sentence."]
         ]
     },
     2: {
@@ -9575,7 +9563,7 @@ export const exerciseData = {
         question: "Is 'Do you know what does this mean?' correct?",
         answers: [
             ["True", false, "Wrong. Should be 'Do you know what this means?'."],
-            ["False", true, "Correct!"]
+            ["False", true, "Correct! The embedded question 'what does this mean' should follow statement word order: 'what this means'."]
         ]
     },
     3: {
@@ -9584,17 +9572,18 @@ export const exerciseData = {
         answers: [
             ["Could you tell me where the bank is?", true, "Correct!"],
             ["Could you tell me where is the bank?", false, "Wrong."],
+            ["I was wondering why did he leave?", false, "Wrong. Should be 'I was wondering why he left.'"],
             ["I was wondering why he left.", true, "Correct!"]
         ]
     },
     4: {
         type: "text_multi",
         question: "Correct the error: 'Do you know where did he go?'",
-        answers: ["Do you know where he went?"]
+        answers: ["Do you know where he went?", "where he went", "he went"]
     },
     5: {
         type: "radio",
-        question: "Fill in the blank: 'Do you have any idea ______?'",
+        question: "Fill in the blank: 'Do you know ______?'",
         answers: [
             ["what time it is", true, "Correct!"],
             ["what time is it", false, "Wrong."]
@@ -9610,16 +9599,16 @@ export const exerciseData = {
     },
     7: {
         type: "radio",
-        question: "Does 'can you tell me if...' require an auxiliary in the 'if' clause?",
+        question: "True or false: A sentence can contain two question structures with subject-auxiliary inversion.",
         answers: [
-            ["No (e.g., ...if she is here).", true, "Correct!"],
-            ["Yes.", false, "Wrong."]
+            ["True", false, "Wrong. A sentence cannot contain two question structures with subject-auxiliary inversion."],
+            ["False", true, "Correct! A sentence cannot contain two question structures with subject-auxiliary inversion."]
         ]
     },
     8: {
         type: "text_multi",
         question: "Correct: 'I wonder why does he work so much.'",
-        answers: ["I wonder why he works so much"]
+        answers: ["I wonder why he works so much", "why he works so much", "I wonder why he works", "why he works", "he works", "he works so much"]
     },
     9: {
         type: "radio",
@@ -9640,24 +9629,19 @@ export const exerciseData = {
     },
     11: {
         type: "radio",
-        question: "True or False: Indirect questions are essentially questions hidden inside another sentence or a polite opening.",
+        question: "True or False: Indirect questions are essentially questions hidden inside another question or a polite opening.",
         answers: [
             ["True", true, "Correct!"],
             ["False", false, "Wrong."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'Could you explain why was the flight delayed?'",
-        answers: ["Could you explain why the flight was delayed?"]
-    }
 },
 
 // 0722 Subject Questions (Who broke this?)
 "0722": {
     1: {
         type: "radio",
-        question: "If the question word (Who/What) is the SUBJECT, do you use 'do/did'?",
+        question: "If the question word (Who/What) is asking for the SUBJECT in the answer, do you use 'do/did'?",
         answers: [
             ["No, use the normal past or present verb form.", true, "Correct! (e.g., Who called?)."],
             ["Yes, always use 'did'." , false, "Wrong. (e.g., Who did call? is usually wrong)."]
@@ -9668,7 +9652,7 @@ export const exerciseData = {
         question: "Is 'Who did win the game?' correct for a standard question?",
         answers: [
             ["True", false, "Wrong. Should be 'Who won the game?'."],
-            ["False", true, "Correct!"]
+            ["False", true, "Correct! It would be strange to use 'did' when the question word is the subject."]
         ]
     },
     3: {
@@ -9676,6 +9660,7 @@ export const exerciseData = {
         question: "Identify the correct subject questions:",
         answers: [
             ["What happened?", true, "Correct!"],
+            ["What did happen?", false, "Wrong. Should be 'What happened?'."],
             ["Who wrote this book?", true, "Correct!"],
             ["Who did write this book?", false, "Wrong (unless for emphasis)."]
         ]
@@ -9683,7 +9668,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'Who did break the window?'",
-        answers: ["Who broke the window?"]
+        answers: ["Who broke the window?", "Who broke", "broke"]
     },
     5: {
         type: "radio",
@@ -9705,14 +9690,14 @@ export const exerciseData = {
         type: "radio",
         question: "Compare these: 1. 'Who did you see?' 2. 'Who saw you?' Which one is a subject question?",
         answers: [
-            ["Number 2 (Who saw you?).", true, "Correct! 'Who' is the one doing the seeing."],
-            ["Number 1.", false, "Wrong. In Number 1, 'Who' is the object."]
+            ["Number 2 (Who saw you?).", true, "Correct! 'Who' is asking for the subject in the answer ('BILL saw me')."],
+            ["Number 1.", false, "Wrong. In Number 1, 'Who' is asking for the object in the answer ('I saw BILL')."]
         ]
     },
     8: {
         type: "text_multi",
         question: "Correct: 'Who did tell you that?'",
-        answers: ["Who told you that?"]
+        answers: ["Who told you that?", "Who told", "Who told you", "told you that", "told you"]
     },
     9: {
         type: "radio",
@@ -9724,7 +9709,7 @@ export const exerciseData = {
     },
     10: {
         type: "checkbox",
-        question: "Identify the OBJECT questions (these NEED do/did):",
+        question: "Which of these are NOT subject questions?",
         answers: [
             ["Who did you call?", true, "Correct! (You called someone)."],
             ["What did you buy?", true, "Correct! (You bought something)."],
@@ -9736,13 +9721,13 @@ export const exerciseData = {
         question: "True or False: In subject questions, the word order is exactly like a statement.",
         answers: [
             ["True (e.g., Someone called -> Who called?).", true, "Correct!"],
-            ["False.", false, "Wrong."]
+            ["False.", false, "Wrong. In subject questions, the word order is like a statement without 'do' or 'did'."]
         ]
     },
     12: {
         type: "text_multi",
         question: "Fix this: 'How many people did come?'",
-        answers: ["How many people came?"]
+        answers: ["How many people came?", "came", "how many came"]
     }
 },
 
@@ -9752,8 +9737,8 @@ export const exerciseData = {
         type: "radio",
         question: "What is the purpose of a cleft sentence?",
         answers: [
-            ["To emphasize a specific part of the information.", true, "Correct!"],
-            ["To ask a question.", false, "Wrong."]
+            ["To emphasize a specific part of the information.", true, "Correct! Cleft sentences highlight a particular element."],
+            ["To ask a question.", false, "Wrong. Cleft sentences are not used to ask questions."]
         ]
     },
     2: {
@@ -9772,11 +9757,6 @@ export const exerciseData = {
             ["The person I called was Mary.", true, "Correct!"],
             ["The thing what I want is coffee.", false, "Wrong. (Use 'that' or nothing, not 'what')."]
         ]
-    },
-    4: {
-        type: "text_multi",
-        question: "Correct the error: 'The reason why I am here is for help you.'",
-        answers: ["The reason I am here is to help you"]
     },
     5: {
         type: "radio",
@@ -9811,50 +9791,46 @@ export const exerciseData = {
         type: "radio",
         question: "Is 'The place where I want to go is Japan' a cleft sentence?",
         answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
+            ["True", true, "Correct! Is is cleft because the clause 'The place where I want to go' is the subject of the sentence."],
+            ["False", false, "Wrong. It is actually a cleft sentence because the clause 'The place where I want to go' is the subject of the sentence."]
         ]
     },
     10: {
         type: "checkbox",
         question: "Identify the correct 'It is...' clefts:",
         answers: [
+            ["I am responsible.", false, "Wrong. This sentence does not have a cleft structure (a sentence as the subject of another sentence)."],
             ["It's the money that matters.", true, "Correct!"],
             ["It's me who is responsible.", true, "Correct!"],
-            ["Is me who is responsible.", false, "Wrong."]
+            ["Money matters a lot.", false, "Wrong. This sentence does not have a cleft structure (a sentence as the subject of another sentence)."]
         ]
     },
     11: {
         type: "radio",
-        question: "True or False: Cleft sentences 'cleave' (split) a simple sentence in two to focus on one part.",
+        question: "True or False: Cleft sentences 'cleave' (split) a simple sentence in two, to focus on one part.",
         answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
+            ["True", true, "Correct! Cleft sentences are like 'two in one' sentences, splitting a simple sentence to emphasize one part."],
+            ["False", false, "Wrong. Cleft sentences do split a simple sentence in two to emphasize one part."]
         ]
     },
     12: {
-        type: "text_multi",
-        question: "Fix this: 'The thing what I hate is rain.'",
-        answers: ["The thing I hate is rain", "The thing that I hate is rain"]
+        type: "radio",
+        question: "Why is a sentence like 'The place where I want to go is Japan' called 'cleft'?",
+        answers: [
+            ["Because the simpler sentence 'I want to go to Japan' is 'doubled' or 'split into two' to emphasize some information.", true, "Correct!"],
+            ["Because it is a complex sentence.", false, "Wrong. The defining feature of a cleft sentence is that it splits a simple sentence to emphasize one part."]
+        ]
     }
 },
 
 // 0740 Correlative Sentences (Parallel Structure)
 "0740": {
-    1: {
-        type: "radio",
-        question: "In correlative pairs (both...and, neither...nor), what is 'parallel structure'?",
-        answers: [
-            ["Using the same grammatical form for both parts.", true, "Correct!"],
-            ["Using two different tenses.", false, "Wrong."]
-        ]
-    },
     2: {
         type: "radio",
-        question: "Which is correct?",
+        question: "Which is better?",
         answers: [
-            ["She is both smart and kind.", true, "Correct! (Adjective + Adjective)."],
-            ["She is both smart and a kindness.", false, "Wrong. (Adjective + Noun)."]
+            ["She is both smart and kind.", true, "Correct! (Adjective + Adjective is symmetrical)."],
+            ["She is both smart and a kindness.", false, "Wrong. (Adjective + Noun >> not symmetrical)."]
         ]
     },
     3: {
@@ -9866,17 +9842,12 @@ export const exerciseData = {
             ["Both singing and to dance.", false, "Wrong."]
         ]
     },
-    4: {
-        type: "text_multi",
-        question: "Correct the error: 'Not only he arrived late, but also forgot his keys.'",
-        answers: ["Not only did he arrive late, but he also forgot his keys"]
-    },
     5: {
         type: "radio",
         question: "Fill in the blank: 'The movie was as ______ as it was long.'",
         answers: [
             ["boring", true, "Correct!"],
-            ["bored", false, "Wrong."]
+            ["so boring", false, "Wrong. (The correct form is 'boring' to match 'long' in a symmetrical way)."]
         ]
     },
     6: {
@@ -9910,26 +9881,22 @@ export const exerciseData = {
     },
     10: {
         type: "checkbox",
-        question: "Identify the correct 'Both...and' usage:",
+        question: "Identify the optimal 'Both...and' usage:",
         answers: [
             ["Both the teacher and the students.", true, "Correct!"],
             ["Both fast and cheap.", true, "Correct!"],
-            ["Both in the car and on walking.", false, "Wrong."]
+            ["Both in the car and walking.", false, "Wrong. This is not a symmetrical structure."]
         ]
     },
     11: {
         type: "radio",
-        question: "True or False: Correlative structures help balance a sentence and make it more professional.",
+        question: "True or False: Correlative structures are pleasant to the brain and very effective for promotional messages.",
         answers: [
-            ["True", true, "Correct!"],
-            ["False", false, "Wrong."]
+            ["True", true, "Correct! The brain loves balanced and symmetrical structures."],
+            ["False", false, "Wrong. The brain actually prefers balanced and symmetrical structures."]
         ]
     },
-    12: {
-        type: "text_multi",
-        question: "Fix this: 'The car is not only fast but it is expensive too.'",
-        answers: ["The car is not only fast but also expensive"]
-    }
+
 },
 
 // 0750 Inversion for Emphasis (Never have I...)
@@ -9938,23 +9905,23 @@ export const exerciseData = {
         type: "radio",
         question: "When you start a sentence with a negative word like 'Never', what happens to the word order?",
         answers: [
-            ["It becomes inverted (Question order: Auxiliary + Subject).", true, "Correct!"],
-            ["It stays in statement order.", false, "Wrong."]
+            ["It becomes inverted (Question order: Auxiliary + Subject).", true, "Correct! We use inversion in sentences starting with certain adverbs like 'Never', 'Rarely', 'Seldom', etc."],
+            ["It stays in statement order.", false, "Wrong. We need to invert the subject and auxiliary when starting with certain adverbs like 'Never', 'Rarely', 'Seldom', etc."]
         ]
     },
     2: {
         type: "radio",
         question: "Which is correct for emphasis?",
         answers: [
-            ["Never have I seen such a mess.", true, "Correct!"],
-            ["Never I have seen such a mess.", false, "Wrong."]
+            ["Never have I seen such a mess.", true, "Correct! The inversion is needed after starting with 'Never'."],
+            ["Never I have seen such a mess.", false, "Wrong. The correct order is 'Never have I seen such a mess.'"]
         ]
     },
     3: {
         type: "checkbox",
         question: "Identify the correct inverted structures:",
         answers: [
-            ["Not only did he come, but he was early.", true, "Correct!"],
+            ["Not only did he do the job well, but he was even early.", true, "Correct!"],
             ["Seldom do we see such talent.", true, "Correct!"],
             ["Under no circumstances you should leave.", false, "Wrong. (should you leave)."]
         ]
@@ -9962,7 +9929,7 @@ export const exerciseData = {
     4: {
         type: "text_multi",
         question: "Correct the error: 'Rarely I go to the cinema.'",
-        answers: ["Rarely do I go to the cinema"]
+        answers: ["Rarely do I go to the cinema", "do I go to the cinema", "do I go", "Rarely do I go"]
     },
     5: {
         type: "radio",
@@ -9984,21 +9951,21 @@ export const exerciseData = {
         type: "radio",
         question: "Does 'Not only' require inversion in the first clause?",
         answers: [
-            ["Yes (e.g., Not only was it cold...).", true, "Correct!"],
-            ["No.", false, "Wrong."]
+            ["Yes (e.g., Not only was it cold...).", true, "Correct! 'Not only' requires inversion in the first clause."],
+            ["No (e.g., Not only he is smart...).", false, "Wrong. The correct order is 'Not only is he smart...'"]
         ]
     },
     8: {
         type: "text_multi",
         question: "Correct: 'Never I will do that again.'",
-        answers: ["Never will I do that again"]
+        answers: ["Never will I do that again", "Never will I", "will I", "will I do that", "will I do that again", "Never will I do", "Never will I do that"]
     },
     9: {
         type: "radio",
-        question: "Which is correct?",
+        question: "Which is correct? For the adverb 'Little' at the beginning of a sentence.",
         answers: [
-            ["Little did he know what was coming.", true, "Correct!"],
-            ["Little he knew what was coming.", false, "Wrong."]
+            ["Little did he know what was about to happen.", true, "Correct!"],
+            ["Little he knew what was about to happen.", false, "Wrong."]
         ]
     },
     10: {
@@ -10012,16 +9979,19 @@ export const exerciseData = {
     },
     11: {
         type: "radio",
-        question: "True or False: Inversion is used to make a sentence sound more formal or dramatic.",
+        question: "True or False: Inversion is used to make a sentence sound more emphatic or dramatic.",
         answers: [
             ["True", true, "Correct!"],
             ["False", false, "Wrong."]
         ]
     },
     12: {
-        type: "text_multi",
-        question: "Fix this: 'Not only he is smart, he is also rich.'",
-        answers: ["Not only is he smart, but he is also rich"]
+        type: "radio",
+        question: "Which statement is more dramatic or emphatic?",
+        answers: [
+            ["Not only is he smart, but he is also rich.", true, "Correct! The inversion makes it more emphatic."],
+            ["He is smart and he is also rich.", false, "Wrong. This sentence is more neutral and less emphatic."]
+        ]
     }
 },
 

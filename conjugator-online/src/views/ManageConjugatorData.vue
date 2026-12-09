@@ -167,21 +167,31 @@
                 <tbody v-if="leaderboardTab === 'volume'">
                   <tr v-for="(row, idx) in dashboard.leaderboard_volume" :key="row.username">
                     <td class="ps-4 fw-bold text-center">{{ idx < 3 ? ['🥇', '🥈', '🥉'][idx] : idx + 1 }}</td>
-                    <td><div class="fw-bold text-dark">{{ row.username }}</div><small class="text-muted">Initials: {{ row.initials }}</small></td>
+                    <td><div class="text-caption fw-bold text-dark">{{ row.username }} ({{ row.initials }})</div><small class="text-muted">
+                      <template v-if="totalTargetsByUser[row.username] !== undefined">
+                        {{ totalTargetsByUser[row.username] }} total targets
+                      </template>
+                      <template v-else>total targets n/a</template>
+                    </small></td>
                     <td class="text-end pe-4"><span class="badge bg-success-subtle text-success border border-success fw-bold">{{ row.correct_total }} rounds</span></td>
                   </tr>
                 </tbody>
                 <tbody v-else-if="leaderboardTab === 'accuracy'">
                   <tr v-for="(row, idx) in dashboard.leaderboard_accuracy" :key="row.username">
                     <td class="ps-4 fw-bold text-center">{{ idx < 3 ? ['🥇', '🥈', '🥉'][idx] : idx + 1 }}</td>
-                    <td><div class="fw-bold text-dark">{{ row.username }}</div><small class="text-muted">{{ row.total }} total targets</small></td>
+                    <td><div class="text-caption fw-bold text-dark">{{ row.username }} ({{ row.initials }})</div><small class="text-muted">{{ row.total }} total targets</small></td>
                     <td class="text-end pe-4"><span class="badge fw-bold" :class="getAccuracyBadgeClass(row.accuracy)">{{ row.accuracy.toFixed(1) }}%</span></td>
                   </tr>
                 </tbody>
                 <tbody v-else>
                   <tr v-for="(row, idx) in dashboard.leaderboard_health" :key="row.username">
                     <td class="ps-4 fw-bold text-center">{{ idx < 3 ? ['🥇', '🥈', '🥉'][idx] : idx + 1 }}</td>
-                    <td><div class="fw-bold text-dark">{{ row.username }}</div><small class="text-muted">Initials: {{ row.initials }}</small></td>
+                    <td><div class="text-caption fw-bold text-dark">{{ row.username }} ({{ row.initials }})</div><small class="text-muted">
+                      <template v-if="totalTargetsByUser[row.username] !== undefined">
+                        {{ totalTargetsByUser[row.username] }} total targets
+                      </template>
+                      <template v-else>total targets n/a</template>
+                    </small></td>
                     <td class="text-end pe-4"><span class="badge fw-bold" :class="getAccuracyBadgeClass(row.health)">Score: {{ row.health }}</span></td>
                   </tr>
                 </tbody>
@@ -594,6 +604,16 @@ const uniqueRecentActive = computed(() => {
     seenUsernames.add(activity.username);
     return true;
   });
+});
+
+
+
+const totalTargetsByUser = computed<Record<string, number>>(() => {
+  const map: Record<string, number> = {};
+  for (const r of dashboard.value?.leaderboard_accuracy ?? []) {
+    map[r.username] = r.total;
+  }
+  return map;
 });
 
 // Core API Summary Analytics Aggregates Fetcher
