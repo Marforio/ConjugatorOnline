@@ -25,6 +25,7 @@
       </v-card>
     </v-overlay>
 
+
     <!-- 🖥️ DESKTOP & TABLET PROFILE VIEWPORT (smAndUp) -->
     <v-container v-if="$vuetify.display.smAndUp" class="pa-0 max-width-wrapper">
       <div class="d-flex align-center mb-4">
@@ -51,7 +52,7 @@
                   height="44"
                   class="quick-pill-btn rounded-lg text-none font-weight-bold"
                   :disabled="isStartingGame"
-                  @click="handleStartGame(btn.settings)"
+                  @click="handleStartGame({ ...btn.settings, predefinedGame: btn.id })"
                 >
                   <span class="text-wrap px-1" :title="btn.label">{{ btn.label }}</span>
                 </v-btn>
@@ -127,6 +128,22 @@
               </div>
             </div>
 
+            <div class="mb-4">
+              <div class="text-overline font-weight-bold text-slate-400 tracking-wider mb-1">3. Time pressure per round</div>
+              <div class="bg-slate-50 rounded-lg pa-2 border">
+                <v-row dense>
+                  <v-select
+                    v-model="timePressureLength"
+                    :items="timePressureOptions"
+                    variant="outlined"
+                    density="compact"
+                    class="mb-4"
+                    hide-details
+                  />
+              </v-row>
+              </div>
+            </div>
+
             <!-- Validation Submission Runway -->
             <v-tooltip
               v-if="selectedTenses.length === 0 || selectedSentenceTypes.length === 0"
@@ -181,7 +198,7 @@
                   height="40"
                   class="quick-pill-btn rounded-lg text-none font-weight-bold"
                   :disabled="isStartingGame"
-                  @click="handleStartGame(btn.settings)"
+                  @click="handleStartGame({ ...btn.settings, predefinedGame: btn.id })"
                 >
                   <span class="text-wrap text-caption px-1" :title="btn.label">{{ btn.label }}</span>
                 </v-btn>
@@ -292,6 +309,15 @@ const optionsLoaded = ref<boolean>(false);
 const isStartingGame = ref<boolean>(false);
 const startGameError = ref<string | null>(null);
 
+const timePressureLength = ref<number | null>(null);
+
+const timePressureOptions = [
+  { title: 'No time limit', value: null },
+  { title: '30 seconds', value: 30 },
+  { title: '20 seconds', value: 20 },
+  { title: '15 seconds', value: 15 },
+  { title: '10 seconds', value: 10 },
+];
 
 const emit = defineEmits<{
   (e: "changeScene", scene: string): void;
@@ -306,16 +332,16 @@ const selections = computed(() => ({
 }));
 
 const quickPlayButtons = computed(() => [
-  { label: 'Present simple and continuous', color: 'magenta lighten-2', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present simple', 'Present continuous'], numPrompts: 20 } },
-  { label: 'Past simple training', color: 'info', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Past simple'], numPrompts: 20 } },
-    { label: 'Negatives training (all tenses)', color: 'error', settings: { verbSet: 'Regular verbs only', sentenceTypes: ['Negative'], tenses: ['Present simple','Past simple','Future simple','Recommendation','Present continuous','Present perfect'], numPrompts: 20 } },
-  { label: 'Questions training (all tenses)', color: 'grey', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Question'], tenses: ['Present simple','Past simple','Future simple','Recommendation','Present continuous','Present perfect'], numPrompts: 20 } },
-  { label: 'Irregs Basic 20x past simple', color: 'blue lighten-2', settings: { verbSet: 'Basic 75 Irregs', sentenceTypes: ['Positive'], tenses: ['Past simple'], numPrompts: 20 } },
-  { label: 'Irregs Basic 20x pres. perf.', color: 'brown lighten-2', settings: { verbSet: 'Basic 75 Irregs', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present perfect'], numPrompts: 20 } },
-  { label: 'Irregs Master 20x past simple', color: 'green lighten-2', settings: { verbSet: 'Master 110 Irregs', sentenceTypes: ['Positive'], tenses: ['Past simple'], numPrompts: 20 } },
-  { label: 'Irregs Master 20x pres. perf.', color: 'red lighten-2', settings: { verbSet: 'Master 110 Irregs', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present perfect'], numPrompts: 20 } },
-  { label: 'Past simple vs present perfect', color: 'pink', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Past simple', 'Present perfect'], numPrompts: 20 } },
-  { label: 'All tenses and sentences', color: 'green', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present simple','Past simple','Future simple','Recommendation','Present continuous','Present perfect'], numPrompts: 25 } },
+  { id: 'present_simple_continuous_v1', label: 'Present simple and continuous', color: 'magenta lighten-2', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present simple', 'Present continuous'], numPrompts: 20 } },
+  { id: 'past_simple_v1', label: 'Past simple training', color: 'info', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Past simple'], numPrompts: 20 } },
+  { id: 'negatives_all_tenses_v1', label: 'Negatives training (all tenses)', color: 'error', settings: { verbSet: 'Regular verbs only', sentenceTypes: ['Negative'], tenses: ['Present simple','Past simple','Future simple','Recommendation','Present continuous','Present perfect'], numPrompts: 20 } },
+  { id: 'questions_all_tenses_v1', label: 'Questions training (all tenses)', color: 'grey', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Question'], tenses: ['Present simple','Past simple','Future simple','Recommendation','Present continuous','Present perfect'], numPrompts: 20 } },
+  { id: 'basic_irregulars_past_v1', label: 'Irregs Basic 20x past simple', color: 'blue lighten-2', settings: { verbSet: 'Basic 75 Irregs', sentenceTypes: ['Positive'], tenses: ['Past simple'], numPrompts: 20 } },
+  { id: 'basic_irregulars_perfect_v1', label: 'Irregs Basic 20x pres. perf.', color: 'brown lighten-2', settings: { verbSet: 'Basic 75 Irregs', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present perfect'], numPrompts: 20 } },
+  { id: 'master_irregulars_past_v1', label: 'Irregs Master 20x past simple', color: 'green lighten-2', settings: { verbSet: 'Master 110 Irregs', sentenceTypes: ['Positive'], tenses: ['Past simple'], numPrompts: 20 } },
+  { id: 'master_irregulars_perfect_v1', label: 'Irregs Master 20x pres. perf.', color: 'red lighten-2', settings: { verbSet: 'Master 110 Irregs', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present perfect'], numPrompts: 20 } },
+  { id: 'past_vs_perfect_v1', label: 'Past simple vs present perfect', color: 'pink', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Past simple', 'Present perfect'], numPrompts: 20 } },
+  { id: 'all_tenses_sentences_v1', label: 'All tenses and sentences', color: 'green', settings: { verbSet: 'Common verbs (Reg + Irreg)', sentenceTypes: ['Positive', 'Negative', 'Question'], tenses: ['Present simple','Past simple','Future simple','Recommendation','Present continuous','Present perfect'], numPrompts: 25 } },
 ]);
 
 function goToScene(name: string) {
@@ -327,7 +353,10 @@ async function handleStartGame(settings: any) {
   startGameError.value = null;
 
   try {
-    emit('startGame', settings);
+    emit('startGame', {
+        ...settings,
+        timePressureLength: timePressureLength.value,
+      });
     // Parent (SceneManager) handles the actual start
     // If it fails, parent will show error - we just track loading state
   } catch (error: any) {

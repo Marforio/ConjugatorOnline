@@ -163,8 +163,8 @@
       <div v-else class="d-flex flex-column align-center justify-center game-runtime-deck">
         
         <!-- Timer Readout Strip -->
-        <v-card v-if="$vuetify.display.smAndUp" class="pa-4 mb-6 d-flex justify-center align-center rounded-xl border" flat height="48" :style="{ width: $vuetify.display.mdAndUp ? '460px' : '320px', gap: '30px' }" color="slate-50">
-          <span class="text-caption font-weight-bold text-slate-600 d-flex align-center"><v-icon size="16" class="mr-1" color="primary">mdi-timer-sand</v-icon> Round: {{ roundTimer }}</span>
+        <v-card class="pa-4 mb-6 d-flex justify-center align-center rounded-xl border" flat height="48" :style="{ width: $vuetify.display.mdAndUp ? '460px' : '320px', gap: '30px' }" color="slate-50">
+          <span class="text-caption font-weight-bold text-slate-600 d-flex align-center"><v-icon size="16" class="mr-1" color="primary">mdi-timer-sand</v-icon> {{ gameSettings.timePressureLength != null ? 'Time left:' : 'Round:' }} {{ roundTimer }} </span>
           <v-divider vertical class="border-opacity-20"></v-divider>
           <span class="text-caption font-weight-bold text-slate-600 d-flex align-center"><v-icon size="16" class="mr-1" color="primary">mdi-timer</v-icon> Total: {{ overallTimer }}</span>
         </v-card>
@@ -384,7 +384,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted, onBeforeUnmount, nextTick, shallowRef, markRaw, isProxy, toRaw } from "vue";
+import { ref, reactive, computed, onMounted, onBeforeUnmount, nextTick, shallowRef, markRaw, isProxy, toRaw, watch } from "vue";
 import { getAccessToken } from "@/services/auth";
 import InitialsText from "../InitialsText.vue";
 import { useUserStore } from "@/stores/user";
@@ -467,6 +467,9 @@ const cardFlippedOpen = ref(false);
 const showBlockingDialog = ref(false);
 const snackbar = reactive({ show: false, message: "", color: "success" });
 const showKeyword = ref(true);
+const keywordShownThisRound = ref(false);
+const keywordThisRound = ref<string | null>(null);
+let roundClosed = true;
 const currentKeywordIndex = ref<number | null>(null);
 const keywords = ref<Record<string, string[]>>({});
 
@@ -507,13 +510,28 @@ function stopOverallTimer() {
 }
 
 function startRoundTimer() {
+  endRoundTimer();
   roundStartTime = Date.now();
-  if (roundIntervalId) window.clearInterval(roundIntervalId);
+
+  const limit = props.gameSettings?.timePressureLength as number | null | undefined;
+  roundTimer.value = formatTime(limit ?? 0);
+
   roundIntervalId = window.setInterval(() => {
-    if (!roundStartTime) return;
-    const elapsed = Math.floor((Date.now() - roundStartTime) / 1000);
-    roundTimer.value = formatTime(elapsed);
-  }, 1000);
+    if (roundStartTime === null || roundClosed) return;
+
+    const elapsedMs = Date.now() - roundStartTime;
+
+    if (limit != null) {
+      const remaining = Math.max(0, Math.ceil(limit - elapsedMs / 1000));
+      roundTimer.value = formatTime(remaining);
+
+      if (elapsedMs >= limit * 1000) {
+        void finishRound(true);
+      }
+    } else {
+      roundTimer.value = formatTime(Math.floor(elapsedMs / 1000));
+    }
+  }, 200);
 }
 
 function endRoundTimer() {
@@ -580,7 +598,24 @@ function updateRandomTense() {
   }
 }
 
+function recordVisibleKeyword() {
+  if (!gameStarted.value || !cardFlippedOpen.value || !showKeyword.value) return;
 
+  const tenseKey = currentPrompt.tense.toLowerCase().replace(/\s/g, "_");
+  const options = keywords.value[tenseKey];
+  if (!Array.isArray(options) || !options.length) return;
+
+  const keyword = currentKeywordIndex.value === null
+    ? options[0]
+    : options[currentKeywordIndex.value];
+
+  if (keyword) {
+    keywordShownThisRound.value = true;
+    keywordThisRound.value = keyword;
+  }
+}
+
+watch(showKeyword, recordVisibleKeyword, { flush: 'sync' });
 
 // ============================================================================
 // CARD ANIMATION
@@ -591,16 +626,20 @@ function processCardDealingSequence() {
   cardInFlight.value = false;
 
   setTimeout(() => {
+    keywordShownThisRound.value = false;
+    keywordThisRound.value = null;
+    roundClosed = false;
     displayNextPrompt();
     updateRandomTense();
     cardInFlight.value = true;
 
-    if (gameStarted.value) startRoundTimer();
   }, 60);
 }
 
 function revealCardContents() {
   cardFlippedOpen.value = true;
+  recordVisibleKeyword();
+  if (gameStarted.value) startRoundTimer();
   focusInput();
 }
 
@@ -765,20 +804,31 @@ function checkGameB(): { flagged: boolean; score: number; reasons: string[] } {
 }
 
 async function submitAnswer() {
-  if (!gameStarted.value || !cardFlippedOpen.value) return;
+  await finishRound(false);
+}
 
-  const gameBResult = checkGameB();
+async function finishRound(timedOut: boolean) {
+  if (!gameStarted.value || !cardFlippedOpen.value || roundClosed) return;
 
   const now = Date.now();
-  const elapsedMs = roundStartTime ? now - roundStartTime : 0;
-  const elapsedSeconds = (elapsedMs / 1000).toFixed(1);
+  const elapsedMs = roundStartTime === null ? 0 : now - roundStartTime;
+  const limit = props.gameSettings?.timePressureLength as number | null | undefined;
 
-  // ✅ BACKEND ONLY: Hash validation
-  const userAnswerHash = hashAnswer(userAnswer.value);
-  const currentPromptData = props.gameSessionData.prompts[promptCounter.value];
-  const acceptableHashes = currentPromptData?.answer_hashes || [];
-  
-  const isCorrect = acceptableHashes.includes(userAnswerHash);
+  // A click after the deadline is a timeout, even if the interval hasn't fired yet.
+  if (limit != null && elapsedMs >= limit * 1000) {
+    timedOut = true;
+  }
+
+  roundClosed = true;
+  endRoundTimer();
+
+  const answer = timedOut ? '' : userAnswer.value;
+  const gameBResult = timedOut
+    ? { flagged: false, score: 0, reasons: [] as string[] }
+    : checkGameB();
+
+  const prompt = props.gameSessionData.prompts[promptCounter.value];
+  const isCorrect = !timedOut && (prompt?.answer_hashes || []).includes(hashAnswer(answer));
 
   if (isCorrect) {
     rightCount.value++;
@@ -786,21 +836,13 @@ async function submitAnswer() {
     wrongCount.value++;
   }
 
-  // Show instant feedback
-  snackbar.message = isCorrect 
-    ? `Yes! "${userAnswer.value}" is correct!` 
-    : `Your answer is being checked... results at the end!`;
-  snackbar.color = isCorrect ? "success" : "info";
-  snackbar.show = false;
-  await nextTick();
-  snackbar.show = true;
-
-  // Store round for submission
-  const promptNum = promptCounter.value + 1;
   pendingRounds.value.push({
-    prompt_number: promptNum,
-    user_answer: userAnswer.value,
-    elapsed_time: parseFloat(elapsedSeconds),
+    prompt_number: promptCounter.value + 1,
+    user_answer: answer,
+    elapsed_time: Math.round(elapsedMs / 100) / 10,
+    tense_keyword_shown: keywordShownThisRound.value,
+    tense_keyword: keywordThisRound.value,
+    out_of_time: timedOut,
     honeypot_triggered: gameBResult.flagged,
     honeypot_score: gameBResult.score,
     honeypot_reasons: gameBResult.reasons,
@@ -808,10 +850,19 @@ async function submitAnswer() {
 
   promptCounter.value += 1;
   remainingCount.value = Math.max(0, remainingCount.value - 1);
-  userAnswer.value = "";
-  endRoundTimer();
+  userAnswer.value = '';
 
-  if (remainingCount.value === 1) submitButtontext.value = "FINISH";
+  snackbar.message = timedOut
+    ? 'Time ran out.'
+    : isCorrect
+      ? `Yes! "${answer}" is correct!`
+      : 'Your answer is being checked... results at the end!';
+  snackbar.color = isCorrect ? 'success' : 'info';
+  snackbar.show = false;
+  await nextTick();
+  snackbar.show = true;
+
+  if (remainingCount.value === 1) submitButtontext.value = 'FINISH';
   if (remainingCount.value === 0) {
     await endGame();
     return;

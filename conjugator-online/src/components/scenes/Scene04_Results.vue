@@ -169,7 +169,7 @@
                           Q{{ result.prompt_number }}
                         </span>
                         <v-chip size="x-small" :color="isTypoRound(result) ? 'info' : 'error'" variant="flat" class="font-weight-bold">
-                          {{ isTypoRound(result) ? 'Typo' : 'Wrong' }}
+                          {{ result.out_of_time ? 'Timed out' : isTypoRound(result) ? 'Typo' : 'Wrong' }}
                         </v-chip>
                       </div>
 

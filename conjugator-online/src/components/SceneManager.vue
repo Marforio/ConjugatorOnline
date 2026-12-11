@@ -68,6 +68,10 @@ async handleStartGame(selections) {
       sentence_types: selections.sentenceTypes,
       tenses: selections.tenses,
       num_prompts: selections.numPrompts,
+      target_language: 'EN',
+      time_pressure_activated: selections.timePressureLength != null,
+      time_pressure_length: selections.timePressureLength ?? null,
+      predefined_game: selections.predefinedGame ?? null,
     });
     
     console.log("DEBUG: Backend response:", response.data);
